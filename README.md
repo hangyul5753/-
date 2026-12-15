@@ -3,7 +3,7 @@
 
 과목별 정리 페이지입니다. HTML 파일을 브라우저로 열면 바로 볼 수 있어요.
 
-## 정리 페이지 (이 저장소)
+## 2026-1학기 정리 페이지 (study/)
 
 | 과목 | 파일 |
 |---|---|
@@ -13,6 +13,19 @@
 | 의사소통과 글쓰기1 (1~4주차) | [study/writing1-w1-4.html](study/writing1-w1-4.html) |
 | 자기계발과 미래설계 (2·3·6장) | [study/selfdev.html](study/selfdev.html) |
 | English Communication (Unit 1~10) | [study/english-comm.html](study/english-comm.html) |
+
+## 2026-2학기 정리 페이지 (study/2026-2/)
+
+| 과목 | 파일 | Claude 아티팩트 |
+|---|---|---|
+| 일반물리학 1~7장 (역학) | [study/2026-2/physics-mech.html](study/2026-2/physics-mech.html) | https://claude.ai/artifact/L2GZRtwsyWr8d8PqdRi744 |
+| 일반통계학 1~6장 | [study/2026-2/statistics.html](study/2026-2/statistics.html) | https://claude.ai/artifact/SDyW3Z1CzxUmDqoqH27osw |
+| 컴퓨터 프로그래밍(C) 3~11장 + 문자열 | [study/2026-2/c-programming.html](study/2026-2/c-programming.html) | https://claude.ai/artifact/GNPR9y6KC9LJr5g8YT9fmB |
+| 의사소통과 글쓰기2 1~7주차 | [study/2026-2/writing2-w1-7.html](study/2026-2/writing2-w1-7.html) | https://claude.ai/artifact/HVicHrUmso2WU9ud2aNenk |
+| 자기계발과 미래설계2 (학습자료 1~6) | [study/2026-2/selfdev2.html](study/2026-2/selfdev2.html) | https://claude.ai/artifact/9roa9C78PvDghSKNcDTSv9 |
+| English Communication 2 (Unit 1~10) | [study/2026-2/english-comm2.html](study/2026-2/english-comm2.html) | https://claude.ai/artifact/Fcr7Xm5mjK5VVsznq3cpmq |
+
+일반물리학 15~20장과 의사소통과 글쓰기2 9~14주차는 아래 아티팩트 목록에 있습니다.
 
 ## Claude 아티팩트로만 있는 정리
 
