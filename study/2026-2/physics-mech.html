@@ -44,6 +44,13 @@ details[open] summary{margin-bottom:6px}
 .note{color:var(--mut);font-size:14px}
 .katex{font-size:1.06em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.prof{border:2px solid var(--acc);border-radius:16px;padding:20px 22px 14px;margin:30px 0 10px;background:var(--pale)}
+.prof h2{margin:0 0 14px}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){.pv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pv span{display:block;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pv b{display:block;font-size:21px;color:var(--acc);margin:2px 0;white-space:nowrap}
+.pnote{font-size:14px;color:var(--mut);margin:12px 0 0}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -74,10 +81,25 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
+<a href="#prof"><b>교수님 지정 값</b></a><a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
+<aside class="prof" id="prof" aria-labelledby="prof-h">
+<h2 id="prof-h">교수님 지정 값<small>시험 계산은 아래 값으로 합니다. 수업과 슬라이드 예제에서 정해 주신 반올림 값이에요.</small></h2>
+<div class="pv">
+<div><span>쿨롱 상수 k</span><b>9 × 10⁹</b><span>N·m²/C² · 수업</span></div>
+<div><span>진공 유전율 ε₀</span><b>9 × 10⁻¹²</b><span>C²/N·m² · 예제 16.4</span></div>
+<div><span>양성자 전하 e</span><b>1.6 × 10⁻¹⁹ C</b><span>전자는 −e · 예제 16.2</span></div>
+<div><span>양성자 질량 m<sub>p</sub></span><b>1.6 × 10⁻²⁷ kg</b><span>예제 16.2</span></div>
+<div><span>진공 투자율 μ₀</span><b>4π × 10⁻⁷</b><span>T·m/A · π는 그대로 · 수업</span></div>
+<div><span>가우스 환산</span><b>1 G = 10⁻⁴ T</b><span>1 T = 10⁴ G</span></div>
+</div>
+<ul class="pnote">
+<li>k와 ε₀는 서로 맞춘 값이 아니에요(1/(4πε₀) ≈ 8.84 × 10⁹). 문제에 k가 나오면 9 × 10⁹, ε₀가 나오면 9 × 10⁻¹²를 그대로 씁니다.</li>
+<li>아직 확인 못 한 값: 전자 질량(9.11 × 10⁻³¹ kg), 중력 가속도 g. 이 사이트의 역학 문제는 g = 9.8 m/s²로 계산했어요.</li>
+</ul>
+</aside>
 
 <section id="c1">
 <h2>1장 단위, 삼각함수, 벡터<small>SI 기본 단위, 차원 분석, 좌표계, 스칼라와 벡터, 벡터 성분</small></h2>

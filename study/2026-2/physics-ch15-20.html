@@ -55,6 +55,14 @@ summary:focus-visible{outline:2px solid var(--acc)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
 .tools button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pale);color:var(--ink);cursor:pointer}
 .tools button:hover{border-color:var(--acc)}
+.prof{border:2px solid var(--acc);border-radius:16px;padding:20px 22px 14px;margin:30px 0 10px;background:var(--pale)}
+.prof h2{margin:0 0 14px}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){.pv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pv span{display:block;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pv b{display:block;font-size:21px;color:var(--acc);margin:2px 0;white-space:nowrap}
+.pnote{font-size:14px;color:var(--mut);margin:12px 0 0}
+
 footer{max-width:1080px;margin:auto;padding:24px 20px 50px;color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13.5px}.q{padding:14px}}
 @media print{nav,.tools{display:none}details{background:none}details:not([open])>*:not(summary){display:block}}
@@ -81,66 +89,26 @@ if(o){o.onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true)
 <text x="210" y="232" text-anchor="middle" fill="#fff" font-size="16" font-family="Noto Sans KR,sans-serif">F = k q₁q₂ / r²</text>
 </svg>
 </div></header>
-<nav><div class="scroll"><a href="#const">상수</a><a href="#c15">15장 전기력과 전기장</a><a href="#c16">16장 전기에너지와 전기용량</a><a href="#c17">17장 전류와 전기 저항</a><a href="#c18">18장 직류 회로</a><a href="#c19">19장 자기</a><a href="#c20">20장 유도 전압과 인덕턴스</a></div></nav>
+<nav><div class="scroll"><a href="#prof"><b>교수님 지정 값</b></a><a href="#c15">15장 전기력과 전기장</a><a href="#c16">16장 전기에너지와 전기용량</a><a href="#c17">17장 전류와 전기 저항</a><a href="#c18">18장 직류 회로</a><a href="#c19">19장 자기</a><a href="#c20">20장 유도 전압과 인덕턴스</a></div></nav>
 <main>
-
-<section id="const"><h2>계산용 상수 (교수님 지정값)</h2>
-<p>시험 계산에서는 아래 반올림 값을 쓴다. 출처가 “수업”인 값은
-슬라이드에 없고 수업에서 정해 주신 값이다.</p>
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>상수</th>
-<th>계산용 값</th>
-<th>정확한 값</th>
-<th>출처</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>쿨롱 상수 k_e</td>
-<td>9 × 10⁹ N·m²/C²</td>
-<td>8.99 × 10⁹</td>
-<td>수업</td>
-</tr>
-<tr class="even">
-<td>자유 공간의 유전율 ε₀</td>
-<td>9 × 10⁻¹² C²/N·m²</td>
-<td>8.85 × 10⁻¹²</td>
-<td>예제 16.4</td>
-</tr>
-<tr class="odd">
-<td>기본 전하 e (양성자 전하)</td>
-<td>1.6 × 10⁻¹⁹ C</td>
-<td>1.602 × 10⁻¹⁹</td>
-<td>예제 16.2</td>
-</tr>
-<tr class="even">
-<td>양성자 질량 m_p</td>
-<td>1.6 × 10⁻²⁷ kg</td>
-<td>1.67 × 10⁻²⁷</td>
-<td>예제 16.2</td>
-</tr>
-</tbody>
-</table>
-<p>투자율 μ₀는 수업에서 4π × 10⁻⁷ T·m/A로 정해 주셨다. π는 그대로 두고
-계산한다.</p>
-<p>자기장 단위 환산: 1 G(가우스) = 10⁻⁴ T, 즉 1 T = 10⁴ G. 문제에서
-가우스로 주어지면 테슬라로 바꿔서 계산한다.</p>
-<ul>
-<li>아직 확인하지 못한 값: 전자 질량(9.11 × 10⁻³¹ kg), 중력 가속도 g(9.8
-m/s²). 수업에서 다르게 정하셨다면 이 표에 더한다.</li>
-<li>9 × 10⁹와 9 × 10⁻¹²는 서로 맞춘 값이 아니다(1/(4πε₀)로 계산하면 약
-8.84 × 10⁹). 문제에 k_e가 나오면 9 × 10⁹, ε₀가 나오면 9 × 10⁻¹²를 그대로
-쓴다.</li>
+<aside class="prof" id="prof" aria-labelledby="prof-h">
+<h2 id="prof-h">교수님 지정 값<small>시험 계산은 아래 값으로 합니다. 수업과 슬라이드 예제에서 정해 주신 반올림 값이에요.</small></h2>
+<div class="pv">
+<div><span>쿨롱 상수 k</span><b>9 × 10⁹</b><span>N·m²/C² · 수업</span></div>
+<div><span>진공 유전율 ε₀</span><b>9 × 10⁻¹²</b><span>C²/N·m² · 예제 16.4</span></div>
+<div><span>양성자 전하 e</span><b>1.6 × 10⁻¹⁹ C</b><span>전자는 −e · 예제 16.2</span></div>
+<div><span>양성자 질량 m<sub>p</sub></span><b>1.6 × 10⁻²⁷ kg</b><span>예제 16.2</span></div>
+<div><span>진공 투자율 μ₀</span><b>4π × 10⁻⁷</b><span>T·m/A · π는 그대로 · 수업</span></div>
+<div><span>가우스 환산</span><b>1 G = 10⁻⁴ T</b><span>1 T = 10⁴ G</span></div>
+</div>
+<ul class="pnote">
+<li>k와 ε₀는 서로 맞춘 값이 아니에요(1/(4πε₀) ≈ 8.84 × 10⁹). 문제에 k가 나오면 9 × 10⁹, ε₀가 나오면 9 × 10⁻¹²를 그대로 씁니다.</li>
+<li>아직 확인 못 한 값: 전자 질량(9.11 × 10⁻³¹ kg), 중력 가속도 g. 이 사이트의 역학 문제는 g = 9.8 m/s²로 계산했어요.</li>
 </ul>
-</section><section id="c15"><h2>15장 전기력과 전기장<small>전하, 쿨롱의 법칙, 전기장과 전기장선, 도체, 가우스 법칙</small></h2>
+</aside>
+
+
+<section id="c15"><h2>15장 전기력과 전기장<small>전하, 쿨롱의 법칙, 전기장과 전기장선, 도체, 가우스 법칙</small></h2>
 <p>전하 사이의 힘은 쿨롱 법칙으로, 공간에 퍼진 그 효과는 전기장으로
 다루며, 대칭이 있는 전하 분포의 전기장은 가우스 법칙으로 쉽게
 구한다.</p>

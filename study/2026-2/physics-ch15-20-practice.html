@@ -55,6 +55,14 @@ summary:focus-visible{outline:2px solid var(--acc)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
 .tools button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pale);color:var(--ink);cursor:pointer}
 .tools button:hover{border-color:var(--acc)}
+.prof{border:2px solid var(--acc);border-radius:16px;padding:20px 22px 14px;margin:30px 0 10px;background:var(--pale)}
+.prof h2{margin:0 0 14px}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){.pv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pv span{display:block;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pv b{display:block;font-size:21px;color:var(--acc);margin:2px 0;white-space:nowrap}
+.pnote{font-size:14px;color:var(--mut);margin:12px 0 0}
+
 footer{max-width:1080px;margin:auto;padding:24px 20px 50px;color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13.5px}.q{padding:14px}}
 @media print{nav,.tools{display:none}details{background:none}details:not([open])>*:not(summary){display:block}}
@@ -68,7 +76,7 @@ if(o){o.onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true)
 <div>
 <p class="crumb"><a href="../../index.html">공부 정리</a> · 2026-2 · 일반물리학</p>
 <h1>일반물리학 15~20장 연습문제</h1>
-<p>강의 예제를 숫자와 조건만 바꾼 30문제입니다. 먼저 풀어 보고 <b>정답과 풀이</b>를 열어 확인하세요.</p><p>계산 상수: k = 9×10⁹, ε₀ = 9×10⁻¹², e = 1.6×10⁻¹⁹ C, m_p = 1.6×10⁻²⁷ kg, μ₀ = 4π×10⁻⁷. 개념 복습은 <a href="physics-ch15-20.html">15~20장 정리</a>에서.</p>
+<p>강의 예제를 숫자와 조건만 바꾼 30문제입니다. 먼저 풀어 보고 <b>정답과 풀이</b>를 열어 확인하세요.</p><p>계산은 아래 <a href="#prof">교수님 지정 값</a>으로 합니다. 개념 복습은 <a href="physics-ch15-20.html">15~20장 정리</a>에서.</p>
 </div>
 <svg viewBox="0 0 420 240" role="img" aria-label="전지, 저항, 커패시터가 연결된 회로">
 <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
@@ -82,8 +90,24 @@ if(o){o.onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true)
 <text x="210" y="222" text-anchor="middle" fill="#fff" font-size="16" font-family="Noto Sans KR,sans-serif">τ = RC · q = Q(1 − e^(−t/τ))</text>
 </svg>
 </div></header>
-<nav><div class="scroll"><a href="#c15">15장 전기력과 전기장</a><a href="#c16">16장 전기에너지와 전기용량</a><a href="#c17">17장 전류와 전기 저항</a><a href="#c18">18장 직류 회로</a><a href="#c19">19장 자기</a><a href="#c20">20장 유도 전압과 인덕턴스</a></div></nav>
+<nav><div class="scroll"><a href="#prof"><b>교수님 지정 값</b></a><a href="#c15">15장 전기력과 전기장</a><a href="#c16">16장 전기에너지와 전기용량</a><a href="#c17">17장 전류와 전기 저항</a><a href="#c18">18장 직류 회로</a><a href="#c19">19장 자기</a><a href="#c20">20장 유도 전압과 인덕턴스</a></div></nav>
 <main>
+<aside class="prof" id="prof" aria-labelledby="prof-h">
+<h2 id="prof-h">교수님 지정 값<small>시험 계산은 아래 값으로 합니다. 수업과 슬라이드 예제에서 정해 주신 반올림 값이에요.</small></h2>
+<div class="pv">
+<div><span>쿨롱 상수 k</span><b>9 × 10⁹</b><span>N·m²/C² · 수업</span></div>
+<div><span>진공 유전율 ε₀</span><b>9 × 10⁻¹²</b><span>C²/N·m² · 예제 16.4</span></div>
+<div><span>양성자 전하 e</span><b>1.6 × 10⁻¹⁹ C</b><span>전자는 −e · 예제 16.2</span></div>
+<div><span>양성자 질량 m<sub>p</sub></span><b>1.6 × 10⁻²⁷ kg</b><span>예제 16.2</span></div>
+<div><span>진공 투자율 μ₀</span><b>4π × 10⁻⁷</b><span>T·m/A · π는 그대로 · 수업</span></div>
+<div><span>가우스 환산</span><b>1 G = 10⁻⁴ T</b><span>1 T = 10⁴ G</span></div>
+</div>
+<ul class="pnote">
+<li>k와 ε₀는 서로 맞춘 값이 아니에요(1/(4πε₀) ≈ 8.84 × 10⁹). 문제에 k가 나오면 9 × 10⁹, ε₀가 나오면 9 × 10⁻¹²를 그대로 씁니다.</li>
+<li>아직 확인 못 한 값: 전자 질량(9.11 × 10⁻³¹ kg), 중력 가속도 g. 이 사이트의 역학 문제는 g = 9.8 m/s²로 계산했어요.</li>
+</ul>
+</aside>
+
 <div class="tools"><button type="button" id="openall">풀이 모두 펼치기</button><button type="button" id="closeall">모두 접기</button></div>
 
 <section id="c15"><h2>15장 전기력과 전기장<small>전하, 쿨롱의 법칙, 전기장과 전기장선, 도체, 가우스 법칙</small></h2>
