@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일반물리학 15~20장 정리</title>
+<meta name="claude:search" content="일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스) 공식과 예제, 시험 포인트를 정리한 공부 노트.">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script>addEventListener('DOMContentLoaded',()=>{for(const e of document.querySelectorAll('span.math'))try{katex.render(e.textContent,e,{displayMode:e.classList.contains('display'),throwOnError:false})}catch(x){}})</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#0b4fa8,#8fb6ff);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+header{background:#0b4fa8;color:#fff}
+header div{max-width:1000px;margin:auto;padding:40px 20px 30px}
+h1{font:600 clamp(30px,5vw,46px)/1.1 Spectral,"Noto Sans KR",serif;margin:0 0 10px}
+header p{margin:0;color:#dfe3ff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;max-width:1000px;margin:auto;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}}
+main{max-width:1000px;margin:auto;padding:8px 20px 60px}
+section{padding:30px 0 10px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(24px,3.4vw,32px)/1.2 Spectral,"Noto Sans KR",serif;margin:0 0 10px;color:var(--acc)}
+h3{font-size:18px;margin:24px 0 8px;border-left:4px solid var(--acc);padding-left:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--pale)}
+.math.display{display:block;background:var(--pale);border-radius:8px;padding:6px 12px;margin:10px 0;overflow-x:auto}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0 18px;background:var(--pale)}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;color:var(--acc)}
+details>div{padding:0 14px 8px}
+em{color:var(--mut)}
+footer{max-width:1000px;margin:auto;padding:20px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div><h1>일반물리학 15~20장 정리</h1><p>전기력·전기장, 전기에너지·전기용량, 전류·저항, 직류 회로, 자기, 유도 전압·인덕턴스</p></div></header>
+<nav><div><a href="#계산용-상수-교수님-지정값">계산용 상수 (교수님 지정값)</a><a href="#장-전기력과-전기장">15장 전기력과 전기장</a><a href="#장-전기에너지와-전기용량">16장 전기에너지와 전기용량</a><a href="#장-전류와-전기-저항">17장 전류와 전기 저항</a><a href="#장-직류-회로">18장 직류 회로</a><a href="#장-자기">19장 자기</a><a href="#장-유도-전압과-인덕턴스">20장 유도 전압과 인덕턴스</a></div></nav>
+<main>
+<section><h2 id="계산용-상수-교수님-지정값">계산용 상수 (교수님 지정값)</h2>
+<p>시험 계산에서는 아래 반올림 값을 쓴다. 출처가 “수업”인 값은
+슬라이드에 없고 수업에서 정해 주신 값이다.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>상수</th>
+<th>계산용 값</th>
+<th>정확한 값</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>쿨롱 상수 k_e</td>
+<td>9 × 10⁹ N·m²/C²</td>
+<td>8.99 × 10⁹</td>
+<td>수업</td>
+</tr>
+<tr class="even">
+<td>자유 공간의 유전율 ε₀</td>
+<td>9 × 10⁻¹² C²/N·m²</td>
+<td>8.85 × 10⁻¹²</td>
+<td>예제 16.4</td>
+</tr>
+<tr class="odd">
+<td>기본 전하 e (양성자 전하)</td>
+<td>1.6 × 10⁻¹⁹ C</td>
+<td>1.602 × 10⁻¹⁹</td>
+<td>예제 16.2</td>
+</tr>
+<tr class="even">
+<td>양성자 질량 m_p</td>
+<td>1.6 × 10⁻²⁷ kg</td>
+<td>1.67 × 10⁻²⁷</td>
+<td>예제 16.2</td>
+</tr>
+</tbody>
+</table>
+<p>투자율 μ₀는 수업에서 4π × 10⁻⁷ T·m/A로 정해 주셨다. π는 그대로 두고
+계산한다.</p>
+<p>자기장 단위 환산: 1 G(가우스) = 10⁻⁴ T, 즉 1 T = 10⁴ G. 문제에서
+가우스로 주어지면 테슬라로 바꿔서 계산한다.</p>
+<ul>
+<li>아직 확인하지 못한 값: 전자 질량(9.11 × 10⁻³¹ kg), 중력 가속도 g(9.8
+m/s²). 수업에서 다르게 정하셨다면 이 표에 더한다.</li>
+<li>9 × 10⁹와 9 × 10⁻¹²는 서로 맞춘 값이 아니다(1/(4πε₀)로 계산하면 약
+8.84 × 10⁹). 문제에 k_e가 나오면 9 × 10⁹, ε₀가 나오면 9 × 10⁻¹²를 그대로
+쓴다.</li>
+</ul>
+</section><section><h2 id="장-전기력과-전기장">15장 전기력과 전기장</h2>
+<p>전하 사이의 힘은 쿨롱 법칙으로, 공간에 퍼진 그 효과는 전기장으로
+다루며, 대칭이 있는 전하 분포의 전기장은 가우스 법칙으로 쉽게
+구한다.</p>
+<h3 id="전하의-성질-15.1">전하의 성질 (15.1)</h3>
+<ul>
+<li>전하는 양전하와 음전하 두 종류가 있고, 같은 부호는 밀어내고 다른
+부호는 당긴다.</li>
+<li>고립계의 알짜 전하는 항상 보존된다.</li>
+<li>전하는 양자화되어 있다: q = ±Ne, 기본 전하 e = 1.602 × 10⁻¹⁹ C
+(밀리컨 기름방울 실험).</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>물질</th>
+<th>특징</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>도체</td>
+<td>자유 전자가 있어 전하가 표면 전체로 즉시 퍼짐</td>
+<td>구리, 알루미늄, 은</td>
+</tr>
+<tr class="even">
+<td>절연체</td>
+<td>전자가 핵에 묶여 있어 문지른 부분만 대전</td>
+<td>유리, 고무, 마른 나무</td>
+</tr>
+<tr class="odd">
+<td>반도체</td>
+<td>도체와 절연체 중간, 도핑으로 성질이 크게 바뀜</td>
+<td>실리콘, 저마늄</td>
+</tr>
+</tbody>
+</table>
+<h3 id="쿨롱의-법칙-15.2">쿨롱의 법칙 (15.2)</h3>
+<p>두 점전하 사이의 전기력은 전하 크기의 곱에 비례하고 거리의 제곱에
+반비례하며, 두 전하를 잇는 직선 방향으로 작용한다.</p>
+<p><span class="math display">F_e = k_e \frac{|q_1||q_2|}{r^2}, \qquad
+k_e = \frac{1}{4\pi\varepsilon_0} \approx 9 \times 10^{9}\
+\mathrm{N\cdot m^2/C^2}</span></p>
+<p><span class="math display">\vec F_{12} = k_e \frac{q_1
+q_2}{r^2}\,\hat r_{12} = -\vec F_{21}</span></p>
+<ul>
+<li>전하가 여러 개면 각 힘을 벡터로 더한다(중첩): F₁ = F₂₁ + F₃₁ + F₄₁ +
+…</li>
+<li>중력 F = G m₁m₂/r² 과 형태가 같지만, 전기력은 인력과 척력이 모두
+있고 훨씬 강하다. 수소 원자에서 전기력은 중력의 약 10³⁹배다(예제
+15.1).</li>
+<li>평형 위치 문제(예제 15.2): 두 전하가 주는 힘의 크기가 같아지는 점을
+k q₁q₃/(3−x)² = k q₂q₃/x² 처럼 세워 푼다. 같은 부호 두 전하 사이에서는
+평형점이 두 전하 사이, 작은 전하 쪽에 있다.</li>
+</ul>
+<h3 id="전기장-15.3">전기장 (15.3)</h3>
+<p>전기장은 그 점에 놓인 양의 시험 전하가 받는 단위 전하당 힘이다.
+단위는 N/C(= V/m).</p>
+<p><span class="math display">\vec E = \frac{\vec F_e}{q_0}, \qquad \vec
+F_e = q\vec E</span></p>
+<p><span class="math display">\vec E = k_e \frac{q}{r^2}\hat r \quad
+(\text{점전하}), \qquad \vec E = k_e \sum_i \frac{q_i}{r_i^2}\hat r_i
+\quad (\text{여러 점전하})</span></p>
+<ul>
+<li>음전하가 받는 힘은 전기장과 반대 방향이다(연습문제 8: 남쪽 전기장 속
+−6.0 μC는 북쪽으로 3.0 N).</li>
+</ul>
+<h3 id="전기장선-규칙">전기장선 규칙</h3>
+<ol type="1">
+<li>양전하에서 시작해 음전하에서 끝난다. 남는 전하가 있으면 무한히 먼
+곳에서 시작하거나 끝난다.</li>
+<li>나오거나 들어가는 선의 수는 전하 크기에 비례한다.</li>
+<li>두 전기장선은 서로 교차하지 않는다.</li>
+</ol>
+<ul>
+<li>각 점에서 전기장은 전기장선의 접선 방향이고, 선이 빽빽할수록
+전기장이 세다.</li>
+<li>전기 쌍극자: 크기가 같고 부호가 반대인 두 점전하.</li>
+</ul>
+<h3 id="정전-평형-상태의-도체">정전 평형 상태의 도체</h3>
+<ol type="1">
+<li>도체 내부의 전기장은 0이다.</li>
+<li>과잉 전하는 표면에만 분포한다.</li>
+<li>도체 바로 바깥의 전기장은 표면에 수직이다.</li>
+<li>전하는 곡률 반지름이 가장 작은 곳(뾰족한 곳)에 몰린다.</li>
+</ol>
+<h3 id="전기선속과-가우스-법칙-15.5">전기선속과 가우스 법칙 (15.5)</h3>
+<p>전기선속은 면을 지나는 전기장선의 양이다. 단위는 N·m²/C.</p>
+<p><span class="math display">\Phi_E = EA\cos\theta</span></p>
+<p>닫힌 면(가우스면)을 지나는 알짜 선속은 그 안에 갇힌 전하에만
+비례하며, 면의 모양과 무관하다.</p>
+<p><span class="math display">\Phi_E = \oint \vec E\cdot d\vec A =
+\frac{Q_{\text{in}}}{\varepsilon_0}, \qquad \varepsilon_0 \approx
+9\times10^{-12}\ \mathrm{C^2/N\cdot m^2}</span></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>상황</th>
+<th>가우스면</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>점전하 q</td>
+<td>반지름 r인 구</td>
+<td>E = k_e q/r² (쿨롱 법칙과 같음)</td>
+</tr>
+<tr class="even">
+<td>도체 구 껍질 내부 (r &lt; a)</td>
+<td>구</td>
+<td>E = 0</td>
+</tr>
+<tr class="odd">
+<td>전하 Q인 구 껍질 바깥 (r &gt; b)</td>
+<td>구</td>
+<td>E = k_e Q/r²</td>
+</tr>
+<tr class="even">
+<td>무한 부도체 평면 (전하 밀도 σ)</td>
+<td>평면을 관통하는 원통</td>
+<td>E = σ/(2ε₀), 양쪽으로 균일</td>
+</tr>
+<tr class="odd">
+<td>평행판 커패시터 판 사이</td>
+<td>원통</td>
+<td>E = σ/ε₀</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>예제 15.6 (c), (d): 중심에 −2Q를 놓으면 바깥 전기장은 알짜 전하 −Q로
+E = k_e Q/r², 안쪽으로 향한다. 껍질 안쪽 면에는 +2Q, 바깥쪽 면에는 −Q가
+유도된다.</li>
+</ul>
+<h3 id="시험-포인트">시험 포인트</h3>
+<ul>
+<li>쿨롱 힘은 벡터 합. 성분별로 나눠 더하고, 방향(인력/척력)을 따로
+확인한다.</li>
+<li>시험 전하는 항상 양전하 기준. 음전하에 작용하는 힘은 E와 반대.</li>
+<li>가우스 법칙은 대칭이 있을 때만 E 계산에 쓴다. Q_in은 가우스면 안의
+알짜 전하뿐이다.</li>
+<li>도체 내부 E = 0, 과잉 전하는 표면에만 있다는 성질은 16장 전위에도
+그대로 이어진다.</li>
+</ul>
+</section><section><h2 id="장-전기에너지와-전기용량">16장 전기에너지와 전기용량</h2>
+<p>전위는 단위 전하당 전기 퍼텐셜 에너지이고, 커패시터는 C = Q/ΔV 만큼
+전하를 저장하며 그 에너지는 ½CΔV²이다.</p>
+<h3 id="전기-퍼텐셜-에너지-16.1">전기 퍼텐셜 에너지 (16.1)</h3>
+<p>균일한 전기장 E 안에서 전하 q가 Δx만큼 움직일 때 퍼텐셜 에너지 변화는
+전기장이 한 일의 음수다. 단위는 J.</p>
+<p><span class="math display">\Delta PE = -W_{AB} = -qE_x\,\Delta
+x</span></p>
+<ul>
+<li>중력 퍼텐셜 에너지 ΔPE = −mgΔy 와 같은 구조다. 양전하가 전기장
+방향으로 움직이면 PE가 줄고 운동 에너지가 는다.</li>
+<li>음전하(전자)는 부호가 반대다. 전기장 방향으로 움직이면 PE가
+늘어난다(예제 16.1).</li>
+<li>일-에너지 정리: W = ΔKE, 그리고 ΔKE + ΔPE = 0.</li>
+</ul>
+<h3 id="전위와-전위차">전위와 전위차</h3>
+<p><span class="math display">\Delta V = V_B - V_A = \frac{\Delta
+PE}{q}, \qquad \Delta V = -E_x\,\Delta x \ (\text{균일한
+전기장})</span></p>
+<ul>
+<li>단위는 볼트(V = J/C). 전기장 단위 1 N/C = 1 V/m.</li>
+<li>전기장은 전위가 낮아지는 방향을 향한다.</li>
+<li>예제 16.2: 전위차로 가속된 양성자는 qΔV = ½m(v_f² − v_i²)로 전위차를
+구하고, E = |ΔV|/d로 전기장을 구한다.</li>
+</ul>
+<h3 id="점전하에-의한-전위-16.2">점전하에 의한 전위 (16.2)</h3>
+<p>무한히 먼 곳의 전위를 0으로 잡는다. 회로에서는 접지된 점을 0으로
+잡는다.</p>
+<p><span class="math display">V = k_e \frac{q}{r}, \qquad V_P =
+k_e\sum_i \frac{q_i}{r_i}</span></p>
+<p><span class="math display">PE = q_2 V_1 = k_e \frac{q_1
+q_2}{r}</span></p>
+<ul>
+<li>전위는 스칼라라서 부호를 살려 그냥 더한다(전기장처럼 벡터 합이
+아니다).</li>
+<li>전위는 1/r, 전기장은 1/r²로 줄어든다.</li>
+<li>두 전하계의 PE는 q₂를 무한대에서 그 점까지 가속 없이 가져오는 데
+필요한 일과 같다. 같은 부호면 PE &gt; 0, 반대 부호면 PE &lt; 0.</li>
+<li>예제 16.3: 무한대에서 점 P로 전하 q를 가져오는 일 W = qV_P.</li>
+</ul>
+<h3 id="대전된-도체와-등전위면-16.3">대전된 도체와 등전위면 (16.3)</h3>
+<ul>
+<li>정전 평형 상태 도체의 표면은 모든 점이 같은 전위다(내부 E = 0이라
+전하를 옮겨도 일이 0).</li>
+<li>등전위면: 모든 점이 같은 전위인 면. 그 위에서 전하를 옮기는 일은
+0이고, 전기장은 등전위면에 수직이다.</li>
+<li>전자볼트: 1 eV = 1.60 × 10⁻¹⁹ J. 전자가 1 V의 전위차로 가속될 때
+얻는 운동 에너지다.</li>
+</ul>
+<h3 id="커패시터와-전기용량-16.4">커패시터와 전기용량 (16.4)</h3>
+<p><span class="math display">C = \frac{Q}{\Delta V} \quad [\mathrm{F =
+C/V}], \qquad C = \varepsilon_0\frac{A}{d} \ (\text{평행판})</span></p>
+<ul>
+<li>전기용량은 도체의 기하학적 배열(넓이 A, 간격 d)로만 정해진다.</li>
+<li>평행판 사이 전기장은 균일하다: E = σ/ε₀ = ΔV/d, σ = Q/A.</li>
+<li>예: 3.0 μF 커패시터를 12 V 배터리에 연결하면 Q = CΔV = 36 μC.</li>
+</ul>
+<h3 id="커패시터의-연결-16.5">커패시터의 연결 (16.5)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>연결</th>
+<th>같은 양</th>
+<th>더해지는 양</th>
+<th>등가 전기용량</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>병렬</td>
+<td>전압 ΔV</td>
+<td>전하 Q = Q₁ + Q₂ + …</td>
+<td>C_eq = C₁ + C₂ + …</td>
+</tr>
+<tr class="even">
+<td>직렬</td>
+<td>전하 Q</td>
+<td>전압 ΔV = ΔV₁ + ΔV₂ + …</td>
+<td>1/C_eq = 1/C₁ + 1/C₂ + …</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>병렬 C_eq는 가장 큰 것보다 크고, 직렬 C_eq는 가장 작은 것보다
+작다.</li>
+<li>복합 회로(예제 16.7)는 안쪽부터 병렬·직렬을 차례로 묶어 단순화한 뒤,
+거꾸로 풀어 각 소자의 Q와 ΔV를 구한다.</li>
+</ul>
+<h3 id="커패시터에-저장된-에너지-16.6">커패시터에 저장된 에너지
+(16.6)</h3>
+<p>전하를 판으로 옮기는 데 필요한 일이 그대로 저장 에너지가 된다.</p>
+<p><span class="math display">U = \tfrac12 Q\,\Delta V = \tfrac12
+C(\Delta V)^2 = \frac{Q^2}{2C}</span></p>
+<ul>
+<li>예제 16.8 제세동기: 24.0 kJ = ½(1.20 × 10⁻⁴ F)ΔV² → ΔV ≈ 2.00 × 10⁴
+V. 평균 전력 P = 600 J / 3.00 ms = 2.00 × 10⁵ W.</li>
+</ul>
+<h3 id="시험-포인트-1">시험 포인트</h3>
+<ul>
+<li>전위 V(스칼라)와 전기장 E(벡터)를 헷갈리지 않는다. 같은 점에서 E =
+0이어도 V ≠ 0일 수 있다.</li>
+<li>음전하는 높은 전위 쪽으로 가속된다. ΔPE = qΔV에서 q의 부호를 꼭
+넣는다.</li>
+<li>병렬은 전압 같음, 직렬은 전하 같음. 이것 하나로 연결 문제를 모두
+푼다.</li>
+<li>에너지 공식 세 가지 중 문제에서 일정하게 유지되는 양(배터리 연결 시
+ΔV, 분리 시 Q)에 맞는 것을 고른다.</li>
+</ul>
+</section><section><h2 id="장-전류와-전기-저항">17장 전류와 전기 저항</h2>
+<p>전류는 단면을 지나는 전하의 흐름률이고, 옴 물질에서는 ΔV = IR이
+성립하며, 저항은 R = ρl/A로 재료와 모양에 따라 정해진다.</p>
+<h3 id="전류-17.1">전류 (17.1)</h3>
+<p><span class="math display">I_{avg} = \frac{\Delta Q}{\Delta t},
+\qquad I = \lim_{\Delta t\to0}\frac{\Delta Q}{\Delta t} = \frac{dQ}{dt}
+\quad [1\ \mathrm{A} = 1\ \mathrm{C/s}]</span></p>
+<ul>
+<li>전류 방향은 양전하가 움직이는 방향으로 정한다. 금속에서 실제로
+움직이는 전자는 반대 방향으로 간다.</li>
+<li>전자 수 N = Q/e. 예제 17.1: 0.800 A로 4.00 s면 Q = 3.20 C, N = 2.00
+× 10¹⁹개.</li>
+</ul>
+<h3 id="미시적-모형과-유동-속력">미시적 모형과 유동 속력</h3>
+<p><span class="math display">\Delta Q = (nA\,\Delta x)q =
+(nAv_d\,\Delta t)q \;\Rightarrow\; I = nqv_dA</span></p>
+<ul>
+<li>n은 단위 부피당 전하 운반자 수, v_d는 유동 속력이다. 유동 속력은
+보통 10⁻⁴ m/s 정도로 매우 느리다.</li>
+<li>전류 밀도 J = I/A = nqv_d [A/m²].</li>
+</ul>
+<h3 id="옴의-법칙과-저항-17.3">옴의 법칙과 저항 (17.3)</h3>
+<p>옴 물질에서는 전류 밀도가 전기장에 비례하고, 그 비례 상수가 전도도
+σ다.</p>
+<p><span class="math display">J = \sigma E, \qquad \rho =
+\frac{1}{\sigma}</span></p>
+<p><span class="math display">R = \frac{\Delta V}{I} \quad [\Omega =
+\mathrm{V/A}], \qquad R = \rho\frac{l}{A}</span></p>
+<ul>
+<li>옴 물질은 I–ΔV 그래프가 직선이고, 비옴 물질(다이오드 등)은
+곡선이다.</li>
+<li>비저항 ρ [Ω·m]은 물질 고유의 값이다. 이상적 도체는 ρ = 0, 이상적
+절연체는 ρ = ∞.</li>
+<li>예제 17.2 (c): 같은 부피로 길이를 2배로 늘이면 단면적은 1/2가 되므로
+R은 4배가 된다.</li>
+</ul>
+<h3 id="비저항의-온도-의존성">비저항의 온도 의존성</h3>
+<p><span class="math display">\rho = \rho_0[1 + \alpha(T - T_0)], \qquad
+R = R_0[1 + \alpha(T - T_0)]</span></p>
+<ul>
+<li>α는 비저항의 온도 계수다. 금속은 α &gt; 0이라 온도가 오르면 저항이
+커진다.</li>
+</ul>
+<h3 id="전기에너지와-전력-17.4">전기에너지와 전력 (17.4)</h3>
+<p><span class="math display">P = I\,\Delta V = I^2R = \frac{(\Delta
+V)^2}{R}</span></p>
+<ul>
+<li>전기에너지 요금은 kWh 단위로 계산한다: 1 kWh = 3.6 × 10⁶ J.</li>
+<li>예제 17.3: 220 V, 30.0 A 회로의 최대 전력은 6.60 kW이므로 60 W 전구
+110개를 켤 수 있다. 8시간이면 52.8 kWh, 100원/kWh로 약 5,280원.</li>
+</ul>
+<h3 id="초전도체-17.5">초전도체 (17.5)</h3>
+<ul>
+<li>임계 온도 T_C 아래에서 비저항이 거의 0(4 × 10⁻²⁵ Ω·m 이하)이 되는
+현상이다.</li>
+<li>1911년 온네스가 수은에서 처음 관측했고, 1987년 90 K에서 초전도가
+되는 YBCO가 개발되었다.</li>
+</ul>
+<h3 id="시험-포인트-2">시험 포인트</h3>
+<ul>
+<li>저항 변화 문제는 R = ρl/A에서 부피(lA)가 일정한지 먼저 본다.</li>
+<li>전력 공식 세 가지 중 회로에서 일정한 양(같은 전류인지 같은
+전압인지)에 맞는 것을 고른다.</li>
+<li>전류 방향과 전자 이동 방향은 반대다.</li>
+<li>유동 속력은 느리지만 전기장은 도선 전체에 거의 즉시 퍼지므로 전구는
+바로 켜진다.</li>
+</ul>
+</section><section><h2 id="장-직류-회로">18장 직류 회로</h2>
+<p>직류 회로는 직렬·병렬 등가 저항으로 단순화하고, 단순화가 안 되면
+키르히호프의 두 법칙으로 연립방정식을 세워 푼다. RC 회로의 충·방전은
+시간 상수 τ = RC로 지수적으로 변한다.</p>
+<h3 id="기전력과-내부-저항-18.1">기전력과 내부 저항 (18.1)</h3>
+<p>기전력 ε는 전지가 양단에 공급할 수 있는 최대 전압이다. 전류가 흐르면
+내부 저항 r 때문에 단자 전압이 ε보다 작아진다.</p>
+<p><span class="math display">\Delta V = \varepsilon - Ir, \qquad I =
+\frac{\varepsilon}{R + r}</span></p>
+<p><span class="math display">I\varepsilon = I^2R + I^2r</span></p>
+<ul>
+<li>왼쪽은 전지가 공급하는 전력, 오른쪽은 부하 저항과 내부 저항에서
+소모되는 전력이다.</li>
+<li>회로가 열려 있으면(I = 0) 단자 전압이 곧 기전력이다.</li>
+</ul>
+<h3 id="저항기의-직렬과-병렬-연결-18.218.3">저항기의 직렬과 병렬 연결
+(18.2–18.3)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>연결</th>
+<th>같은 양</th>
+<th>더해지는 양</th>
+<th>등가 저항</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>직렬</td>
+<td>전류 I</td>
+<td>전압 ΔV = ΔV₁ + ΔV₂ + …</td>
+<td>R_eq = R₁ + R₂ + …</td>
+</tr>
+<tr class="even">
+<td>병렬</td>
+<td>전압 ΔV</td>
+<td>전류 I = I₁ + I₂ + …</td>
+<td>1/R_eq = 1/R₁ + 1/R₂ + …</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>커패시터와 공식 모양이 정반대다. 저항은 직렬이 단순 합, 커패시터는
+병렬이 단순 합이다.</li>
+<li>병렬 R_eq는 가장 작은 저항보다 작다. 저항 두 개면 R_eq = R₁R₂/(R₁ +
+R₂).</li>
+<li>예제 18.1 (e): 부하로 전달되는 전력 비율은 f = R/(R + r).</li>
+</ul>
+<h3 id="키르히호프의-법칙-18.4">키르히호프의 법칙 (18.4)</h3>
+<ol type="1">
+<li>분기점 법칙: 분기점으로 들어오는 전류의 합 = 나가는 전류의 합 (ΣI_in
+= ΣI_out). 전하 보존이다.</li>
+<li>고리 법칙: 닫힌 고리를 한 바퀴 돌 때 전위차의 합은 0이다 (ΣΔV = 0).
+에너지 보존이다.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>지나가는 소자와 방향</th>
+<th>전위 변화</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>저항을 전류 방향으로</td>
+<td>−IR</td>
+</tr>
+<tr class="even">
+<td>저항을 전류 반대 방향으로</td>
+<td>+IR</td>
+</tr>
+<tr class="odd">
+<td>전지를 − 극에서 + 극으로</td>
+<td>+ε</td>
+</tr>
+<tr class="even">
+<td>전지를 + 극에서 − 극으로</td>
+<td>−ε</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>풀이 순서: 각 가지에 전류 방향을 임의로 정하고, 분기점 식과 고리
+식을 미지수 개수만큼 세운다.</li>
+<li>계산 결과 전류가 음수면 실제 방향이 처음 가정과 반대라는
+뜻이다.</li>
+</ul>
+<h3 id="rc-회로-18.5">RC 회로 (18.5)</h3>
+<p>저항기와 커패시터가 직렬로 연결된 회로다. 시간 상수 τ = RC 동안
+전하는 최종값의 63%까지 차거나 37%까지 줄어든다.</p>
+<p><span class="math display">\text{충전: } q(t) = Q(1 -
+e^{-t/RC}),\quad Q = C\varepsilon, \qquad I(t) =
+\frac{\varepsilon}{R}e^{-t/RC}</span></p>
+<p><span class="math display">\text{방전: } q(t) = Qe^{-t/RC}, \qquad
+I(t) = -\frac{Q}{RC}e^{-t/RC}</span></p>
+<ul>
+<li>충전 직후(t = 0) 커패시터는 도선처럼 행동해 전류가 ε/R로 최대다.
+충분한 시간 뒤에는 끊어진 도선처럼 전류가 0이다.</li>
+<li>예제 18.6: τ = (8.00 × 10⁵ Ω)(5.00 μF) = 4.00 s, Q = 60.0 μC, 4.00 s
+후 q = 60.0(1 − e⁻¹) ≈ 37.9 μC, 6.00 s 후 저항 전압 ΔV_R = 12.0e^(−1.5)
+≈ 2.68 V, 전류 ≈ 3.35 μA.</li>
+</ul>
+<p>0.632는 1 − e⁻¹이다. 충전식에 t = τ를 넣으면 지수가 −1이 되고 e⁻¹ ≈
+0.368이므로, τ가 지나면 최종값의 63.2%까지 차고 방전에서는 36.8%가
+남는다. RL 회로의 전류도 같은 꼴이다.</p>
+<table>
+<thead>
+<tr class="header">
+<th>경과 시간</th>
+<th>충전 1 − e^(−t/τ)</th>
+<th>방전 e^(−t/τ)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>τ</td>
+<td>63.2%</td>
+<td>36.8%</td>
+</tr>
+<tr class="even">
+<td>2τ</td>
+<td>86.5%</td>
+<td>13.5%</td>
+</tr>
+<tr class="odd">
+<td>3τ</td>
+<td>95.0%</td>
+<td>5.0%</td>
+</tr>
+<tr class="even">
+<td>5τ</td>
+<td>99.3%</td>
+<td>0.7%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="시험-포인트-3">시험 포인트</h3>
+<ul>
+<li>단자 전압 ΔV = ε − Ir와 기전력 ε를 구분한다.</li>
+<li>키르히호프 고리 법칙의 부호 규칙을 표대로 일관되게 적용한다.</li>
+<li>RC 회로 문제는 τ를 먼저 구하고 t/τ로 지수를 계산한다. e⁻¹ ≈ 0.368, 1
+− e⁻¹ ≈ 0.632.</li>
+<li>저항 직렬/병렬 공식과 커패시터 직렬/병렬 공식이 뒤바뀌어 있다는 점을
+묶어서 외운다.</li>
+</ul>
+</section><section><h2 id="장-자기">19장 자기</h2>
+<p>자기장은 움직이는 전하와 전류에만 힘(F = qvB sinθ)을 주고, 전류는
+다시 자기장을 만든다(앙페르 법칙). 이 두 방향의 관계를 오른손 법칙 두
+개로 정리한다.</p>
+<h3 id="운동하는-전하에-작용하는-자기력-19.2">운동하는 전하에 작용하는
+자기력 (19.2)</h3>
+<p><span class="math display">\vec F_B = q\vec v\times\vec B, \qquad F_B
+= qvB\sin\theta</span></p>
+<p><span class="math display">1\ \mathrm{T} = 1\
+\frac{\mathrm{N}}{\mathrm{C\cdot m/s}} = 10^4\ \mathrm{G}</span></p>
+<ul>
+<li>전기력과 같은 점: 전하에 비례하고, 음전하는 양전하와 반대 방향으로
+힘을 받으며, 자기장 크기에 비례한다.</li>
+<li>전기력과 다른 점: 속력에 비례하고, v ∥ B이면 0, v ⊥ B이면 최대다.
+힘은 v와 B 모두에 수직이다.</li>
+<li>오른손 법칙 1: 네 손가락을 v 방향으로 펴고 B 방향으로 감아쥐면
+엄지가 양전하에 작용하는 힘 방향이다.</li>
+<li>예제 19.1: 양성자 v = 8.00 × 10⁶ m/s (+x), B = 2.50 T (+y) → F =
+3.20 × 10⁻¹² N, +z 방향. a = F/m_p ≈ 2.0 × 10¹⁵ m/s² (계산용 m_p = 1.6 ×
+10⁻²⁷ kg 기준, 1.67 × 10⁻²⁷ kg이면 1.92 × 10¹⁵).</li>
+</ul>
+<h3 id="자기장-속-대전-입자의-원운동-19.3">자기장 속 대전 입자의 원운동
+(19.3)</h3>
+<p>자기력은 속도에 늘 수직이므로 일을 하지 않는다. 속력은 그대로이고
+방향만 바뀌어 원운동을 한다.</p>
+<p><span class="math display">qvB = \frac{mv^2}{r} \;\Rightarrow\; r =
+\frac{mv}{qB}</span></p>
+<ul>
+<li>그림에서 ×는 지면으로 들어가는 방향, •는 지면에서 나오는 방향의
+자기장이다.</li>
+</ul>
+<h3 id="전류가-흐르는-도선에-작용하는-자기력-19.4">전류가 흐르는 도선에
+작용하는 자기력 (19.4)</h3>
+<p><span class="math display">F = BIl\sin\theta \qquad (I =
+nqv_dA)</span></p>
+<ul>
+<li>힘 방향은 오른손 법칙 1에서 v 대신 전류 I 방향을 쓴다.</li>
+<li>예제 19.4: 20.0 A가 서쪽으로, 지구 자기장 0.500 × 10⁻⁴ T가 북쪽으로
+→ 36.0 m 도선에 F = 3.60 × 10⁻² N, 아래 방향.</li>
+</ul>
+<h3 id="자기-토크와-전동기-19.5">자기 토크와 전동기 (19.5)</h3>
+<p><span class="math display">\tau = BIAN\sin\theta = \mu B\sin\theta,
+\qquad \mu = IAN</span></p>
+<ul>
+<li>μ는 자기 모멘트 [A·m²], θ는 고리면의 법선과 B 사이의 각이다. 법선이
+B와 수직일 때 토크가 최대, 평행할 때 0이다.</li>
+<li>전동기는 자기장 속 전류 고리가 받는 토크로 전기 에너지를 회전 운동
+에너지로 바꾼다.</li>
+<li>예제 19.5: 반지름 1.00 m 고리, 2.00 A → μ ≈ 6.28 A·m², τ = μB sin30°
+≈ 1.57 N·m. 2.00 m × 3.00 m를 3번 감은 코일 → μ = 36.0 A·m², τ = 9.00
+N·m.</li>
+</ul>
+<h3 id="앙페르의-법칙과-직선-도선-19.6">앙페르의 법칙과 직선 도선
+(19.6)</h3>
+<p>외르스테드는 전류가 나침반을 움직인다는 것을 발견했다. 자기장선은
+시작과 끝 없이 닫힌 고리를 이룬다.</p>
+<p><span class="math display">\oint \vec B\cdot d\vec s = \mu_0 I,
+\qquad B = \frac{\mu_0 I}{2\pi r}, \qquad \mu_0 = 4\pi\times10^{-7}\
+\mathrm{T\cdot m/A}</span></p>
+<ul>
+<li>오른손 법칙 2: 엄지를 전류 방향으로 하고 도선을 감아쥐면 네 손가락이
+B 방향이다.</li>
+<li>예제 19.6 동축 케이블: 두 도체 사이(r = 0.500 cm)는 안쪽 전류만
+감싸서 B = 1.20 × 10⁻⁴ T. 바깥(r = 2.00 cm)은 알짜 전류 2.00 A로 B =
+2.00 × 10⁻⁵ T.</li>
+</ul>
+<h3 id="평행한-두-도선-사이의-힘-19.7">평행한 두 도선 사이의 힘
+(19.7)</h3>
+<p><span class="math display">\frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi
+d}</span></p>
+<ul>
+<li>같은 방향 전류는 끌어당기고, 반대 방향 전류는 밀어낸다(전하와 반대라
+헷갈리기 쉽다).</li>
+<li>1 A의 정의: 1 m 떨어진 두 평행 도선에 같은 전류가 흘러 단위 길이당 2
+× 10⁻⁷ N/m의 힘이 작용할 때의 전류.</li>
+<li>예제 19.7: 단위 길이당 무게 1.00 × 10⁻⁴ N/m = μ₀I²/(2π × 0.10 m) → I
+≈ 7.07 A.</li>
+</ul>
+<h3 id="전류-고리와-솔레노이드-19.8">전류 고리와 솔레노이드 (19.8)</h3>
+<p><span class="math display">B = \frac{\mu_0 I}{2R}\ (\text{원형 고리
+중심}), \qquad B = N\frac{\mu_0 I}{2R}\ (N\text{번 감음})</span></p>
+<p><span class="math display">B = \mu_0\frac{N}{l}I = \mu_0 nI\
+(\text{솔레노이드 내부})</span></p>
+<ul>
+<li>전류 고리의 자기장선은 막대자석과 비슷하다.</li>
+<li>이상적인 솔레노이드는 내부 자기장이 균일하고 외부 자기장이 0이다.
+앙페르 법칙을 직사각형 경로에 적용해 Bl = μ₀NI를 얻는다.</li>
+<li>예제 19.8: 길이 10.0 cm, 100회, 0.500 A → B ≈ 6.28 × 10⁻⁴ T. 반지름
+0.020 m 궤도 양성자의 운동량 p = qBr ≈ 2.01 × 10⁻²⁴ kg·m/s. 필요한 도선
+길이 = 100 × 2π(0.0500 m) ≈ 31.4 m.</li>
+</ul>
+<h3 id="시험-포인트-4">시험 포인트</h3>
+<ul>
+<li>두 오른손 법칙을 구분한다. 법칙 1은 힘의 방향(F = qv × B), 법칙 2는
+전류가 만드는 자기장의 방향이다.</li>
+<li>자기력은 일을 하지 않는다. 속력과 운동 에너지는 그대로다.</li>
+<li>토크 공식의 θ는 고리면이 아니라 법선과 B 사이의 각이다.</li>
+<li>직선 도선 B ∝ 1/r, 고리 중심 B = μ₀I/2R, 솔레노이드 B = μ₀nI 세
+가지를 구분해 외운다.</li>
+</ul>
+</section><section><h2 id="장-유도-전압과-인덕턴스">20장 유도 전압과 인덕턴스</h2>
+<p>변하는 자기선속은 기전력을 유도하고(패러데이 법칙), 유도 전류는 그
+변화를 방해하는 방향으로 흐른다(렌츠 법칙). 코일은 자기 전류의 변화를
+방해하는 인덕턴스 L을 가지며, RL 회로는 τ = L/R로 RC 회로와 같은 꼴로
+변한다.</p>
+<h3 id="자기선속-20.1">자기선속 (20.1)</h3>
+<p>패러데이 실험에서 2차 코일의 전류는 1차 코일의 자기장이 변하는 짧은
+동안에만 흐르고, 정상 상태가 되면 사라진다.</p>
+<p><span class="math display">\Phi_B = B_\perp A = BA\cos\theta \quad
+[\mathrm{Wb = T\cdot m^2}]</span></p>
+<ul>
+<li>θ는 B와 고리면의 법선 사이의 각이다. B가 고리면에 수직이면 선속이
+최대다.</li>
+</ul>
+<h3 id="패러데이의-유도-법칙과-렌츠의-법칙-20.2">패러데이의 유도 법칙과
+렌츠의 법칙 (20.2)</h3>
+<p>강의 자료에 출제 가능성이 표시된 공식이다.</p>
+<p><span class="math display">\varepsilon = -N\frac{\Delta\Phi_B}{\Delta
+t}</span></p>
+<ul>
+<li>B, A, θ 중 무엇이 시간에 따라 변해도 기전력이 생긴다.</li>
+<li>음의 부호는 렌츠의 법칙이다. 유도 전류는 원래 선속의 변화를
+방해하는(원래 선속을 유지하려는) 방향의 자기장을 만든다.</li>
+<li>방향 찾기: 선속이 늘면 반대 방향, 줄면 같은 방향의 자기장을 만들도록
+전류가 흐르고, 그 방향은 오른손 법칙 2로 정한다.</li>
+<li>예제 20.2: 한 변 2.00 cm, 20회, B가 0.800 s 동안 0 → 0.500 T → ε =
+20 × (0.500 T × 4.00 × 10⁻⁴ m²)/0.800 s = 5.00 mV, I = ε/R = 20.0 mA.
+전류는 늘어나는 선속을 상쇄하는 방향으로 흐른다.</li>
+</ul>
+<h3 id="운동-기전력-20.3">운동 기전력 (20.3)</h3>
+<p>균일한 자기장 속에서 길이 l인 도체가 속력 v로 움직이면, 자기력과
+전기력이 평형(qE = qvB)을 이룰 때까지 전하가 분리되어 전위차가
+생긴다.</p>
+<p><span class="math display">E = vB, \qquad \Delta V = \varepsilon =
+Blv</span></p>
+<ul>
+<li>움직이는 동안 전위차가 유지되고, 운동 방향이 바뀌면 극성도
+바뀐다.</li>
+<li>폐회로의 일부이면 I = Blv/R가 흐르고, 막대는 운동을 방해하는 자기력
+F = BIl을 받는다.</li>
+<li>예제 20.4: l = 0.500 m, B = 0.250 T, v = 2.00 m/s → ε = 0.250 V, R =
+0.500 Ω이면 I = 0.500 A, P = 0.125 W. 자기력 F = BIl = 0.0625 N이고,
+등속을 유지하려면 같은 크기의 힘을 가해야 한다(P = Fv로 확인). 이 일이
+저항의 줄열로 바뀌므로 에너지는 보존된다.</li>
+<li>발전기는 자기장 속에서 고리를 돌려 역학적 에너지를 전기에너지로
+바꾼다(교류 발전기).</li>
+</ul>
+<h3 id="자체-인덕턴스-20.4">자체 인덕턴스 (20.4)</h3>
+<p>스위치를 닫으면 전류가 늘고, 코일을 지나는 선속이 늘며, 그 증가를
+방해하는 자체 유도 기전력이 생겨 전류가 서서히 증가한다.</p>
+<p><span class="math display">\varepsilon_L = -L\frac{\Delta I}{\Delta
+t}, \qquad L = \frac{N\Phi_B}{I} \quad [\mathrm{H = V\cdot
+s/A}]</span></p>
+<p><span class="math display">L = \frac{\mu_0 N^2 A}{l}\
+(\text{솔레노이드})</span></p>
+<ul>
+<li>예제 20.5: l = 16.0 cm, A = 4.00 × 10⁻⁴ m², N = 300 → L ≈ 2.83 ×
+10⁻⁴ H. 전류가 50.0 A/s로 줄면 ε_L ≈ 1.41 × 10⁻² V.</li>
+</ul>
+<h3 id="rl-회로-20.5">RL 회로 (20.5)</h3>
+<p>저항은 전류의 흐름을, 인덕턴스는 전류의 변화를 방해한다. 그래서
+스위치를 닫아도 전류는 ε/R까지 순간적으로 오르지 못하고 서서히
+오른다.</p>
+<p><span class="math display">I(t) = \frac{\varepsilon}{R}\left(1 -
+e^{-t/\tau}\right), \qquad \tau = \frac{L}{R}</span></p>
+<ul>
+<li>τ는 전류가 최종값 ε/R의 63.2%에 도달하는 시간이다. RC 회로의 충전과
+같은 꼴이다.</li>
+<li>예제 20.6: ε = 10.0 V, L = 20.0 mH, R = 0.100 Ω → τ = 0.200 s, I(τ)
+≈ 63.2 A(최대 100 A), 저항 전압은 t = 0에서 0, t = τ에서 6.32 V, t = τ일
+때 dI/dt = (ε/L)e⁻¹ ≈ 184 A/s.</li>
+</ul>
+<h3 id="자기장에-저장된-에너지-20.6">자기장에 저장된 에너지 (20.6)</h3>
+<p><span class="math display">\varepsilon - IR - L\frac{dI}{dt} = 0
+\;\Rightarrow\; I\varepsilon = I^2R + LI\frac{dI}{dt}</span></p>
+<p><span class="math display">PE_L = \tfrac12 LI^2 \qquad
+\left(\text{비교: } PE_C = \tfrac12 C(\Delta V)^2\right)</span></p>
+<ul>
+<li>전지가 공급한 에너지 중 I²R은 줄열로 사라지고, LI(dI/dt)만큼은
+인덕터의 자기장에 쌓인다.</li>
+<li>예제 20.7: 10.0 V, 25.0 Ω, 5.00 H → I_max = 0.400 A, PE_L = 0.400 J.
+dI/dt = 1.00 A/s일 때 고리 법칙으로 I = 0.200 A, PE_L = 0.100 J.</li>
+</ul>
+<h3 id="시험-포인트-5">시험 포인트</h3>
+<ul>
+<li>패러데이 법칙 ε = −NΔΦ_B/Δt는 출제 가능성 표시가 있었다. N을
+빠뜨리지 않는다.</li>
+<li>렌츠 법칙으로 방향 정하기: 선속의 변화(증가/감소)를 먼저 판단하고,
+그것을 방해하는 자기장 방향을 정한 뒤, 오른손 법칙으로 전류 방향을
+정한다.</li>
+<li>운동 기전력 Blv와 막대에 작용하는 자기력 BIl, 가해야 할 힘과 전력 P
+= Fv = I²R의 연결을 한 문제로 묶어 연습한다.</li>
+<li>RC와 RL 비교: τ = RC와 τ = L/R. 커패시터는 처음에 도선처럼, 인덕터는
+처음에 끊어진 도선처럼 행동한다.</li>
+<li>에너지 공식 짝: 커패시터 ½C(ΔV)², 인덕터 ½LI².</li>
+</ul>
+</section>
+</main>
+<footer>원본: Claude 문서(2026-12-09)에서 내보낸 정리본입니다.</footer>
+</body>
+</html>
