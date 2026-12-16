@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일반통계학 1~6장 정리</title>
-<meta name="claude:search" content="일반통계학 1장~6장(통계학의 개념, 자료의 척도와 요약, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포)을 장별로 정리한 공부 노트. 공식, 강의 예제 풀이, 시험 포인트, 접히는 자가점검 문제가 있다. 통계 요약 노트, 치트시트.">
+<meta name="claude:search" content="일반통계학 1장~6장(통계학의 개념, 자료의 척도와 요약, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포)을 장별로 정리한 공부 노트. 공식, 강의 예제 풀이, 시험 포인트, 접히는 자가점검 문제와 시험형 연습문제 25문항가 있다. 통계 요약 노트, 치트시트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,6 +47,7 @@ details[open] summary{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
 </head>
 <style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
 <body>
@@ -71,7 +72,7 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#s1">1장 통계학</a><a href="#s2">2장 자료의 요약</a><a href="#s3">3장 일변량 기술통계</a><a href="#s4">4장 이변량 자료</a><a href="#s5">5장 확률</a><a href="#s6">6장 이산확률분포</a><a href="#quiz">자가점검</a>
+<a href="#s1">1장 통계학</a><a href="#s2">2장 자료의 요약</a><a href="#s3">3장 일변량 기술통계</a><a href="#s4">4장 이변량 자료</a><a href="#s5">5장 확률</a><a href="#s6">6장 이산확률분포</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -322,6 +323,40 @@ details[open] summary{margin-bottom:6px}
 <section id="quiz">
 <h2>자가점검 15문항<small>강의자료 예제와 같은 유형입니다. 풀고 나서 펼쳐 확인하세요.</small></h2>
 <div id="qs"></div>
+</section>
+<section id="practice">
+<h2>연습문제 25문항<small>통계 연습문제는 계산 과정을 직접 써 보는 서술형과 개념 객관식을 섞었습니다. 확률은 소수 셋째 자리까지. 정답·해설은 접혀 있습니다.</small></h2>
+<h3>1장 통계학이란 무엇인가</h3>
+<div class="prob"><div class="pq"><b>1.</b> 표본조사를 하는 이유로 옳지 <b>않은</b> 것은? ① 비용과 시간을 줄이려고 ② 전구 수명처럼 파괴 검사가 필요해서 ③ 모집단 모든 원소의 정확한 값을 알기 위해 ④ 비표본오차를 줄이고 결과를 빨리 얻으려고</div><details><summary>정답·해설</summary><div>③ 모든 원소의 값을 정확히 알려면 전수조사를 해야 합니다. 표본조사는 적당한 신뢰도로 <b>추정</b>하는 방법입니다.</div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> 공장에서 오늘 만든 전구 10,000개 중 200개를 뽑아 수명을 재니 평균 1,200시간이었다. 모집단, 표본, 모수, 통계량을 쓰고, 이 자료로 전체 평균 수명을 짐작하는 것이 기술통계인지 추측통계인지 답하시오.</div><details><summary>정답·해설</summary><div>모집단: 오늘 만든 전구 10,000개 / 표본: 뽑은 200개 / 모수: 10,000개의 평균 수명 μ (모름) / 통계량: 표본평균 1,200시간. 표본으로 모수를 추론하므로 <b>추측통계</b>.</div></details></div>
+<h3>2장 자료의 요약</h3>
+<div class="prob"><div class="pq"><b>3.</b> 학번, 반 등수, 화씨온도(℉), 연봉은 각각 어떤 척도인가?</div><details><summary>정답·해설</summary><div>학번 = 명목(숫자지만 구분용), 반 등수 = 순위, 화씨온도 = 구간(0℉가 '열이 없음'이 아님), 연봉 = 비율(0원이 진짜 없음, 2배 비교 가능).</div></details></div>
+<div class="prob"><div class="pq"><b>4.</b> 다음을 이산형과 연속형으로 나누시오: 하루에 보낸 문자 수, 통학 시간, 형제 수, 혈중 알코올 농도</div><details><summary>정답·해설</summary><div>이산형: 문자 수, 형제 수 (셀 수 있음) / 연속형: 통학 시간, 혈중 알코올 농도 (구간의 모든 값).</div></details></div>
+<div class="prob"><div class="pq"><b>5.</b> 25명의 점수 도수분포표에서 계급 0~10, 10~20, 20~30, 30~40, 40~50의 도수가 2, 5, □, 6, 4이다. □, 20~30 계급의 상대도수와 누적도수는?</div><details><summary>정답·해설</summary><div>□ = 25 − 17 = 8. 상대도수 8/25 = 0.32, 누적도수 2+5+8 = 15.</div></details></div>
+<div class="prob"><div class="pq"><b>6.</b> 위 도수분포표(계급값 5, 15, 25, 35, 45)로 평균을 구하시오.</div><details><summary>정답·해설</summary><div>\(\bar x=\dfrac{\sum f_im_i}{n}=\dfrac{2(5)+5(15)+8(25)+6(35)+4(45)}{25}=\dfrac{675}{25}=27\)</div></details></div>
+<div class="prob"><div class="pq"><b>7.</b> 히스토그램과 막대그래프의 차이 두 가지를 쓰시오.</div><details><summary>정답·해설</summary><div>① 히스토그램은 양적(연속형) 자료, 막대그래프는 범주형 자료. ② 히스토그램은 막대 사이 간격이 없고 넓이가 도수에 비례, 막대그래프는 막대가 떨어져 있고 순서를 바꿔도 됨.</div></details></div>
+<h3>3장 일변량 자료의 기술통계</h3>
+<div class="prob"><div class="pq"><b>8.</b> 자료 3, 7, 8, 5, 12, 9의 평균, 중앙값, 범위, 표본분산, 표준편차는?</div><details><summary>정답·해설</summary><div>평균 \(44/6=7.33\). 정렬 3,5,7,8,9,12 → 중앙값 \((7+8)/2=7.5\). 범위 \(12-3=9\).<br>편차제곱합 \(\sum x^2-n\bar x^2=372-6(7.33)^2=49.33\) → \(s^2=49.33/5=9.87\), \(s=3.14\).</div></details></div>
+<div class="prob"><div class="pq"><b>9.</b> 직원 5명의 월급(만 원)이 200, 220, 230, 250, 2000이다. 평균과 중앙값을 구하고 이 회사의 '대표 월급'으로 어느 것이 적절한지 쓰시오.</div><details><summary>정답·해설</summary><div>평균 2900/5 = 580, 중앙값 230. 2000이라는 이상값이 평균을 끌어올렸으므로 이상값에 강한 <b>중앙값</b>이 적절합니다.</div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> 키는 평균 170 cm, 표준편차 8.5 cm, 몸무게는 평균 65 kg, 표준편차 6.5 kg이다. 어느 쪽이 상대적으로 더 흩어져 있는가?</div><details><summary>정답·해설</summary><div>단위가 다르므로 변이계수로 비교. 키 \(8.5/170=5\%\), 몸무게 \(6.5/65=10\%\) → 몸무게가 더 흩어져 있음.</div></details></div>
+<div class="prob"><div class="pq"><b>11.</b> \(Q_1=40,\ Q_3=60\)일 때 이상값 울타리를 구하고, 5, 35, 88, 95 중 이상값을 고르시오.</div><details><summary>정답·해설</summary><div>\(IQR=20\), 아래 울타리 \(40-30=10\), 위 울타리 \(60+30=90\) → 5와 95가 이상값.</div></details></div>
+<div class="prob"><div class="pq"><b>12.</b> 국어 80점(평균 70, 표준편차 5), 수학 85점(평균 75, 표준편차 10). 상대적으로 더 잘 본 과목은?</div><details><summary>정답·해설</summary><div>국어 \(z=(80-70)/5=2\), 수학 \(z=(85-75)/10=1\) → 국어.</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> 모든 자료에 10을 더하면 평균과 표준편차는 어떻게 되는가? 모든 자료에 2를 곱하면?</div><details><summary>정답·해설</summary><div>10을 더하면 평균 +10, 표준편차는 그대로(흩어진 정도는 같음). 2를 곱하면 평균과 표준편차 모두 2배(분산은 4배).</div></details></div>
+<h3>4장 이변량 자료의 정리</h3>
+<div class="prob"><div class="pq"><b>14.</b> x: 1, 2, 3, 4, 5 / y: 2, 4, 5, 4, 5. 상관계수와 회귀직선을 구하고 x = 6일 때 예측값을 쓰시오.</div><details><summary>정답·해설</summary><div>\(\bar x=3,\ \bar y=4\). 편차 x: −2,−1,0,1,2 / y: −2,0,1,0,1.<br>\(S_{xx}=10,\ S_{yy}=6,\ S_{xy}=4+0+0+0+2=6\).<br>\(r=6/\sqrt{60}=0.775\) (강한 양의 상관).<br>\(\hat\beta=6/10=0.6,\ \hat\alpha=4-0.6(3)=2.2\) → \(\hat y=2.2+0.6x\), \(x=6\)이면 5.8.</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> 여름철 아이스크림 판매량과 물놀이 사고 건수의 상관계수가 0.9였다. '아이스크림이 사고를 일으킨다'는 결론은 옳은가?</div><details><summary>정답·해설</summary><div>옳지 않습니다. 상관은 직선 관계의 강도일 뿐 인과가 아닙니다. 기온이라는 제3의 변수가 둘을 함께 늘렸을 가능성이 큽니다.</div></details></div>
+<div class="prob"><div class="pq"><b>16.</b> 공분산 대신 상관계수로 두 변수의 관계를 비교하는 이유는?</div><details><summary>정답·해설</summary><div>공분산은 단위(cm→m)에 따라 크기가 바뀌지만 상관계수는 단위와 무관하고 \(-1\sim1\) 범위라 비교가 가능합니다.</div></details></div>
+<h3>5장 확률과 확률분포</h3>
+<div class="prob"><div class="pq"><b>17.</b> 학생 100명(남 60, 여 40) 중 찬성은 남 36명, 여 16명이다. P(찬성), P(찬성 | 여), P(여 ∩ 찬성)을 구하고 성별과 찬성이 독립인지 판정하시오.</div><details><summary>정답·해설</summary><div>P(찬성) = 52/100 = 0.52, P(찬성|여) = 16/40 = 0.40, P(여∩찬성) = 0.16.<br>P(여)P(찬성) = 0.4 × 0.52 = 0.208 ≠ 0.16 → 독립 아님 (또는 P(찬성|여) ≠ P(찬성)).</div></details></div>
+<div class="prob"><div class="pq"><b>18.</b> 7명 중 회장·부회장·총무를 1명씩 뽑는 경우의 수와, 위원 3명을 뽑는 경우의 수는?</div><details><summary>정답·해설</summary><div>역할이 다르면 순열 \({}_7P_3=210\), 역할 구분이 없으면 조합 \({}_7C_3=35\).</div></details></div>
+<div class="prob"><div class="pq"><b>19.</b> X = 1, 2, 3, 4의 확률이 0.1, 0.2, 0.3, k이다. k, E(X), Var(X)는?</div><details><summary>정답·해설</summary><div>\(k=0.4\). \(E(X)=0.1+0.4+0.9+1.6=3.0\), \(E(X^2)=0.1+0.8+2.7+6.4=10\) → \(Var(X)=10-9=1.0\).</div></details></div>
+<div class="prob"><div class="pq"><b>20.</b> 1,000원짜리 복권에서 1등(100만 원) 확률 0.001, 2등(1만 원) 확률 0.01, 나머지는 꽝이다. 당첨금의 기댓값과 복권 1장당 기대 순이익은?</div><details><summary>정답·해설</summary><div>\(E=1000000(0.001)+10000(0.01)=1100\)원, 순이익 \(1100-1000=100\)원.</div></details></div>
+<h3>6장 이산확률분포</h3>
+<div class="prob"><div class="pq"><b>21.</b> 다음 확률변수가 따르는 분포는? (a) 하루 평균 3건 일어나는 교통사고 수 (b) 불량률 5%인 제품 20개를 하나씩 독립 검사할 때 불량 수 (c) 카드 52장에서 5장을 비복원으로 뽑을 때 하트 수</div><details><summary>정답·해설</summary><div>(a) 포아송 (b) 이항 B(20, 0.05) (c) 초기하</div></details></div>
+<div class="prob"><div class="pq"><b>22.</b> X ~ B(10, 0.3)일 때 평균, 분산, P(X = 0), P(X ≥ 1)은?</div><details><summary>정답·해설</summary><div>\(E=3,\ Var=10(0.3)(0.7)=2.1\). \(P(X=0)=0.7^{10}=0.028\), \(P(X\ge1)=1-0.028=0.972\).</div></details></div>
+<div class="prob"><div class="pq"><b>23.</b> X ~ Po(3)일 때 \(P(X\le2)\)는?</div><details><summary>정답·해설</summary><div>\(e^{-3}(1+3+\tfrac{9}{2})=8.5e^{-3}=0.423\). '이하'는 0부터 더합니다.</div></details></div>
+<div class="prob"><div class="pq"><b>24.</b> 남학생 4명, 여학생 6명 중 3명을 비복원으로 뽑을 때 여학생이 정확히 2명일 확률과 여학생 수의 기댓값은?</div><details><summary>정답·해설</summary><div>\(\dfrac{\binom62\binom41}{\binom{10}3}=\dfrac{15\cdot4}{120}=0.5\), \(E=3\cdot\dfrac6{10}=1.8\).</div></details></div>
+<div class="prob"><div class="pq"><b>25.</b> 불량률 0.2%인 부품 1,000개 중 불량이 정확히 1개일 확률을 포아송 근사로 구하시오.</div><details><summary>정답·해설</summary><div>\(\lambda=np=2\), \(P(X=1)=2e^{-2}=0.271\).</div></details></div>
 </section>
 </main>
 

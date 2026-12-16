@@ -18,12 +18,12 @@
 
 | 과목 | 파일 |
 |---|---|
-| 일반물리학 1~7장 (역학) | [study/2026-2/physics-mech.html](study/2026-2/physics-mech.html) |
+| 일반물리학 1~7장 (역학) + 연습문제 27문항 | [study/2026-2/physics-mech.html](study/2026-2/physics-mech.html) |
 | 일반물리학 15~20장 (전기·자기) | [study/2026-2/physics-ch15-20.html](study/2026-2/physics-ch15-20.html) |
 | 일반물리학 15~20장 연습문제 30개 | [study/2026-2/physics-ch15-20-practice.html](study/2026-2/physics-ch15-20-practice.html) |
-| 일반통계학 1~6장 | [study/2026-2/statistics.html](study/2026-2/statistics.html) |
-| 컴퓨터 프로그래밍(C) 3~11장 + 문자열 | [study/2026-2/c-programming.html](study/2026-2/c-programming.html) |
-| 의사소통과 글쓰기2 1~7주차 | [study/2026-2/writing2-w1-7.html](study/2026-2/writing2-w1-7.html) |
+| 일반통계학 1~6장 + 연습문제 25문항 | [study/2026-2/statistics.html](study/2026-2/statistics.html) |
+| 컴퓨터 프로그래밍(C) 3~11장 + 문자열 + 연습문제 32문항 | [study/2026-2/c-programming.html](study/2026-2/c-programming.html) |
+| 의사소통과 글쓰기2 1~7주차 + 연습문제 24문항 | [study/2026-2/writing2-w1-7.html](study/2026-2/writing2-w1-7.html) |
 | 의사소통과 글쓰기2 9~14주차 | [study/2026-2/writing2-w9-14.html](study/2026-2/writing2-w9-14.html) |
-| 자기계발과 미래설계2 (학습자료 1~6) | [study/2026-2/selfdev2.html](study/2026-2/selfdev2.html) |
-| English Communication 2 (Unit 1~10) | [study/2026-2/english-comm2.html](study/2026-2/english-comm2.html) |
+| 자기계발과 미래설계2 (학습자료 1~6) + 연습문제 22문항 | [study/2026-2/selfdev2.html](study/2026-2/selfdev2.html) |
+| English Communication 2 (Unit 1~10) + 연습문제 24문항 | [study/2026-2/english-comm2.html](study/2026-2/english-comm2.html) |

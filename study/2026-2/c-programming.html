@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>컴퓨터 프로그래밍(C) 정리</title>
-<meta name="claude:search" content="C언어 컴퓨터 프로그래밍 강의(3장 구성요소, 4장 자료형, 5장 연산자, 6장 조건문, 7장 반복문, 8~9장 함수와 변수, 10장 배열, 11장 포인터, 문자열, 진법변환)를 장별로 정리한 공부 노트. 문법 표, 예제 코드, 시험 포인트, 접히는 자가점검 문제가 있다. C 프로그래밍 요약, 치트시트.">
+<meta name="claude:search" content="C언어 컴퓨터 프로그래밍 강의(3장 구성요소, 4장 자료형, 5장 연산자, 6장 조건문, 7장 반복문, 8~9장 함수와 변수, 10장 배열, 11장 포인터, 문자열, 진법변환)를 장별로 정리한 공부 노트. 문법 표, 예제 코드, 시험 포인트, 접히는 자가점검 문제와 시험형 연습문제 32문항가 있다. C 프로그래밍 요약, 치트시트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,6 +47,7 @@ details[open] summary{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
 </head>
 <style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
 <body>
@@ -71,7 +72,7 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#p3">3장 구성요소</a><a href="#p4">4장 자료형</a><a href="#p5">5장 연산자</a><a href="#p6">6장 조건문</a><a href="#p7">7장 반복문</a><a href="#p8">8~9장 함수·변수</a><a href="#p10">10장 배열</a><a href="#p11">11장 포인터</a><a href="#str">문자열</a><a href="#base">진법변환</a><a href="#quiz">자가점검</a>
+<a href="#p3">3장 구성요소</a><a href="#p4">4장 자료형</a><a href="#p5">5장 연산자</a><a href="#p6">6장 조건문</a><a href="#p7">7장 반복문</a><a href="#p8">8~9장 함수·변수</a><a href="#p10">10장 배열</a><a href="#p11">11장 포인터</a><a href="#str">문자열</a><a href="#base">진법변환</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -510,6 +511,93 @@ while (str[i] != 0) i++;</pre>
 <section id="quiz">
 <h2>자가점검 15문항<small>출력 결과를 먼저 머리로 계산해 보고 펼쳐 확인하세요.</small></h2>
 <div id="qs"></div>
+</section>
+<section id="practice">
+<h2>연습문제 32문항<small>C 연습문제의 출력값은 모두 실제로 컴파일해 확인했습니다. 코드 추적형, 빈칸형, 오류 찾기형을 섞었습니다. 정답·해설은 접혀 있습니다.</small></h2>
+<h3>3~4장 구성요소, 변수와 자료형</h3>
+<div class="prob"><div class="pq"><b>1.</b> 다음 코드에서 잘못된 곳 두 군데를 찾아 고치시오.<pre>double d;
+int x;
+scanf_s(&quot;%f&quot;, &amp;d);
+scanf_s(&quot;%d&quot;, x);</pre></div><details><summary>정답·해설</summary><div>① double 입력은 <code>%lf</code>: <code>scanf_s(&quot;%lf&quot;, &amp;d);</code> ② 변수 주소를 넘겨야 함: <code>scanf_s(&quot;%d&quot;, &amp;x);</code></div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> <code>printf(&quot;%d %o %x&quot;, 26, 26, 26);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>26 32 1a</code> (26 = 8진 32 = 16진 1a)</div></details></div>
+<div class="prob"><div class="pq"><b>3.</b> <code>unsigned char c = 255; c++;</code> 후 <code>printf(&quot;%d&quot;, c);</code>의 출력은? 이유는?</div><details><summary>정답·해설</summary><div>0. unsigned char 범위는 0~255라 255+1이 오버플로우되어 0으로 돌아갑니다(주행거리계처럼 순환).</div></details></div>
+<div class="prob"><div class="pq"><b>4.</b> <code>char ch = &#x27;a&#x27;; printf(&quot;%c %d&quot;, ch - 32, ch + 1);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>A 98</code>. 'a'=97, 'A'=65로 차이 32.</div></details></div>
+<div class="prob"><div class="pq"><b>5.</b> −12를 8비트 2의 보수로 나타내고 16진수로도 쓰시오.</div><details><summary>정답·해설</summary><div>12 = 00001100 → 비트 반전 11110011 → +1 = <b>11110100</b> = 16진 F4</div></details></div>
+<div class="prob"><div class="pq"><b>6.</b> <code>0x2F</code>와 <code>017</code>의 10진 값은?</div><details><summary>정답·해설</summary><div>0x2F = 2×16+15 = 47, 017(8진) = 8+7 = 15. 앞의 0을 놓치면 17로 착각합니다.</div></details></div>
+<h3>5장 수식과 연산자</h3>
+<div class="prob"><div class="pq"><b>7.</b> <code>int a = 10, b = 3; printf(&quot;%d %.2f&quot;, a / b, (double)a / b);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>3 3.33</code>. 정수끼리는 소수점 버림, 하나를 double로 바꾸면 실수 나눗셈.</div></details></div>
+<div class="prob"><div class="pq"><b>8.</b> <code>int x = 5, y; y = ++x * 2; printf(&quot;%d %d&quot;, x, y);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>6 12</code>. 전위 증가라 x가 먼저 6이 되고 곱해집니다.</div></details></div>
+<div class="prob"><div class="pq"><b>9.</b> <code>int a = 3, b = 4, c = 5; printf(&quot;%d %d %d&quot;, a &lt; b &amp;&amp; b &gt; c, a &lt; b || b &gt; c, !(a == 3));</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>0 1 0</code>. 참 1, 거짓 0.</div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> <code>int a = 12, b = 10;</code>일 때 <code>a &amp; b, a | b, a ^ b, a &lt;&lt; 2, a &gt;&gt; 1</code>의 값은?</div><details><summary>정답·해설</summary><div>1100 & 1010 = 1000 → <b>8</b>, | → 1110 = <b>14</b>, ^ → 0110 = <b>6</b>, a<<2 = 12×4 = <b>48</b>, a>>1 = <b>6</b></div></details></div>
+<div class="prob"><div class="pq"><b>11.</b> 연도 y가 윤년이면 1, 아니면 0이 되는 조건식을 쓰고 2000년과 2100년을 판정하시오.</div><details><summary>정답·해설</summary><div><code>((y % 4 == 0) &amp;&amp; (y % 100 != 0)) || (y % 400 == 0)</code><br>2000: 400의 배수 → 윤년(1). 2100: 4의 배수지만 100의 배수이고 400의 배수 아님 → 평년(0).</div></details></div>
+<h3>6~7장 조건문과 반복문</h3>
+<div class="prob"><div class="pq"><b>12.</b> 다음 출력은?<pre>int x = 5;
+if (x &gt; 10)
+    if (x &gt; 20) printf(&quot;A&quot;);
+else printf(&quot;B&quot;);
+printf(&quot;C&quot;);</pre></div><details><summary>정답·해설</summary><div><code>C</code>. 들여쓰기와 상관없이 else는 가장 가까운 <code>if (x &gt; 20)</code>과 짝입니다. 바깥 if가 거짓이라 안쪽 전체가 실행되지 않고 C만 출력.</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> 다음 출력은?<pre>char g = &#x27;B&#x27;;
+switch (g) {
+case &#x27;A&#x27;: printf(&quot;4&quot;);
+case &#x27;B&#x27;: printf(&quot;3&quot;);
+case &#x27;C&#x27;: printf(&quot;2&quot;); break;
+default:  printf(&quot;0&quot;);
+}</pre></div><details><summary>정답·해설</summary><div><code>32</code>. 'B'에서 시작해 break가 나올 때까지 아래 case도 실행(fall-through).</div></details></div>
+<div class="prob"><div class="pq"><b>14.</b> <code>for (i = 0; i &lt; 20; i += 4) count++;</code> 후 count와 i는? (count는 0에서 시작)</div><details><summary>정답·해설</summary><div>count = 5 (i = 0, 4, 8, 12, 16), 반복이 끝난 뒤 i = 20.</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> <code>int i = 10; while (i &gt; 0) i -= 3; printf(&quot;%d&quot;, i);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>-2</code> (10 → 7 → 4 → 1 → −2에서 조건 거짓)</div></details></div>
+<div class="prob"><div class="pq"><b>16.</b> 다음 출력은?<pre>for (i = 1; i &lt;= 3; i++) {
+    for (j = 1; j &lt;= i; j++) printf(&quot;%d&quot;, j);
+    printf(&quot;\n&quot;);
+}</pre></div><details><summary>정답·해설</summary><div><pre>1
+12
+123</pre></div></details></div>
+<div class="prob"><div class="pq"><b>17.</b> <code>for (i = 1; i &lt;= 10; i++) { if (i % 2 == 0) continue; if (i &gt; 7) break; s += i; }</code> 후 s는? (s = 0에서 시작)</div><details><summary>정답·해설</summary><div>16. 홀수 1, 3, 5, 7만 더하고 i = 9에서 break → 1+3+5+7 = 16.</div></details></div>
+<h3>8~9장 함수와 변수</h3>
+<div class="prob"><div class="pq"><b>18.</b> 다음 출력은?<pre>void change(int n) { n = 100; }
+int main(void) {
+    int a = 5;
+    change(a);
+    printf(&quot;%d&quot;, a);
+}</pre></div><details><summary>정답·해설</summary><div><code>5</code>. 값에 의한 호출이라 n은 a의 복사본입니다. 원본을 바꾸려면 포인터(<code>int *n</code>, <code>change(&amp;a)</code>)를 써야 합니다.</div></details></div>
+<div class="prob"><div class="pq"><b>19.</b> 다음 출력은?<pre>int x = 1;
+void f(void) { int x = 2; printf(&quot;%d&quot;, x); }
+int main(void) { f(); printf(&quot;%d&quot;, x); }</pre></div><details><summary>정답·해설</summary><div><code>21</code>. f 안에서는 같은 이름의 지역 변수가 우선, main에서는 전역 x.</div></details></div>
+<div class="prob"><div class="pq"><b>20.</b> 다음 재귀 함수에서 f(5)의 값은?<pre>int f(int n) {
+    if (n &lt;= 1) return 1;
+    return n + f(n - 1);
+}</pre></div><details><summary>정답·해설</summary><div>15 (5+4+3+2+1). <code>n &lt;= 1</code>이 종료 조건.</div></details></div>
+<div class="prob"><div class="pq"><b>21.</b> 함수 원형(선언)이 필요한 경우는? 인수와 매개변수의 차이는?</div><details><summary>정답·해설</summary><div>함수를 main보다 <b>뒤에</b> 정의했을 때 앞에 원형을 둡니다. 인수는 호출할 때 넘기는 값(<code>max(a, b)</code>의 a, b), 매개변수는 함수 정의에서 그 값을 받는 변수(<code>int max(int x, int y)</code>의 x, y).</div></details></div>
+<h3>10~11장 배열과 포인터</h3>
+<div class="prob"><div class="pq"><b>22.</b> 배열의 최댓값을 구하는 코드의 빈칸을 채우시오.<pre>int a[] = {3, 8, 1, 9, 4};
+int n = sizeof(a) / sizeof(a[0]);   // n = ?
+int max = (  ①  ), i;
+for (i = 1; i &lt; n; i++)
+    if (  ②  ) max = a[i];</pre></div><details><summary>정답·해설</summary><div>n = 5, ① <code>a[0]</code>, ② <code>a[i] &gt; max</code>. 결과 max = 9.</div></details></div>
+<div class="prob"><div class="pq"><b>23.</b> <code>int b[3][4];</code>의 원소 수와 크기(바이트)는? b[1][2]는 메모리에서 몇 번째 원소인가?</div><details><summary>정답·해설</summary><div>원소 12개, 12 × 4 = 48바이트. 행 우선 저장이라 b[1][2]는 1×4+2 = 인덱스 6, 즉 <b>7번째</b>.</div></details></div>
+<div class="prob"><div class="pq"><b>24.</b> <code>int a[4] = {10, 20, 30, 40}; int *p = a + 1; printf(&quot;%d %d %d&quot;, *p, *(p + 2), p[-1]);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>20 40 10</code></div></details></div>
+<div class="prob"><div class="pq"><b>25.</b> 다음 세 줄 각각을 실행한 뒤 v와 a[1]의 값은?<pre>int a[3] = {1, 5, 9}, *p = a, v;
+v = *p++;     // (1)
+v = (*p)++;   // (2)
+v = ++*p;     // (3)</pre></div><details><summary>정답·해설</summary><div>(1) v = 1, p는 a[1]을 가리킴 (a[1] = 5) (2) v = 5, a[1] = 6 (3) a[1] = 7, v = 7</div></details></div>
+<div class="prob"><div class="pq"><b>26.</b> <code>double *pd</code>가 1000번지를 가리킬 때 <code>pd + 3</code>은 몇 번지인가? <code>char *pc</code>였다면?</div><details><summary>정답·해설</summary><div>double은 8바이트 → 1000 + 24 = <b>1024</b>번지. char는 1바이트 → 1003번지.</div></details></div>
+<div class="prob"><div class="pq"><b>27.</b> 두 변수 값을 바꾸는 swap 함수를 완성하시오.<pre>void swap(int (①), int (②)) {
+    int tmp = (③);
+    *px = *py;
+    *py = tmp;
+}
+// 호출: swap((④), (⑤));</pre></div><details><summary>정답·해설</summary><div>① <code>*px</code> ② <code>*py</code> ③ <code>*px</code> ④ <code>&amp;a</code> ⑤ <code>&amp;b</code> (주소를 넘겨야 원본이 바뀜)</div></details></div>
+<h3>문자열과 진법 변환</h3>
+<div class="prob"><div class="pq"><b>28.</b> <code>char s[10] = &quot;abc&quot;;</code>일 때 <code>strlen(s)</code>와 <code>sizeof(s)</code>는?</div><details><summary>정답·해설</summary><div>strlen = 3 ('\0' 전까지의 글자 수), sizeof = 10 (배열 전체 크기).</div></details></div>
+<div class="prob"><div class="pq"><b>29.</b> 다음 출력은?<pre>char s[] = &quot;Hi C 2026!&quot;;
+int u = 0, d = 0, i;
+for (i = 0; s[i] != &#x27;\0&#x27;; i++) {
+    if (isupper(s[i])) u++;
+    else if (isdigit(s[i])) d++;
+}
+printf(&quot;%d %d&quot;, u, d);</pre></div><details><summary>정답·해설</summary><div><code>2 4</code> (대문자 H, C / 숫자 2, 0, 2, 6)</div></details></div>
+<div class="prob"><div class="pq"><b>30.</b> <code>char s[4] = &quot;abcd&quot;;</code>가 문제가 되는 이유는?</div><details><summary>정답·해설</summary><div>"abcd"는 끝의 '\0'까지 5칸이 필요한데 4칸뿐이라 NULL 문자가 들어갈 자리가 없습니다.</div></details></div>
+<div class="prob"><div class="pq"><b>31.</b> 2진수 10110110을 10진, 16진, 8진으로 바꾸시오.</div><details><summary>정답·해설</summary><div>10진: 128+32+16+4+2 = <b>182</b>. 16진: 1011 0110 → <b>B6</b>. 8진: 10 110 110 → <b>266</b>.</div></details></div>
+<div class="prob"><div class="pq"><b>32.</b> 10진수 100을 2진수와 16진수로 바꾸시오.</div><details><summary>정답·해설</summary><div>100 = 64+32+4 → <b>1100100</b>. 4비트씩: 0110 0100 → <b>64</b> (16진).</div></details></div>
 </section>
 </main>
 
