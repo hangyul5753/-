@@ -7,12 +7,12 @@
 
 | 과목 | 파일 |
 |---|---|
-| 일반수학 기말 (3장 미분 ~ 8.6 이상적분) | [study/math-final.html](study/math-final.html) |
-| 웹프로그래밍 기말 (08~18) | [study/web-final.html](study/web-final.html) |
-| 컴퓨터공학 입문 기말 (아두이노) | [study/arduino-final.html](study/arduino-final.html) |
-| 의사소통과 글쓰기1 (1~4주차) | [study/writing1-w1-4.html](study/writing1-w1-4.html) |
-| 자기계발과 미래설계 (2·3·6장) | [study/selfdev.html](study/selfdev.html) |
-| English Communication (Unit 1~10) | [study/english-comm.html](study/english-comm.html) |
+| 일반수학 기말 (3장 미분 ~ 8.6 이상적분) + 연습문제 27문항(랜덤 출제) | [study/math-final.html](study/math-final.html) |
+| 웹프로그래밍 기말 (08~18) + 연습문제 23문항(랜덤 출제) | [study/web-final.html](study/web-final.html) |
+| 컴퓨터공학 입문 기말 (아두이노) + 연습문제 20문항(랜덤 출제) | [study/arduino-final.html](study/arduino-final.html) |
+| 의사소통과 글쓰기1 (1~4주차) + 연습문제 15문항(랜덤 출제) | [study/writing1-w1-4.html](study/writing1-w1-4.html) |
+| 자기계발과 미래설계 (2·3·6장) + 연습문제 17문항(랜덤 출제) | [study/selfdev.html](study/selfdev.html) |
+| English Communication (Unit 1~10) + 연습문제 17문항(랜덤 출제) | [study/english-comm.html](study/english-comm.html) |
 
 ## 2026-2학기 정리 페이지 (study/2026-2/)
 
