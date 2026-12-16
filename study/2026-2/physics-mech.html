@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일반물리학 1~7장 정리</title>
-<meta name="claude:search" content="일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트. 공식, 슬라이드 예제 풀이, 시험 포인트, 접히는 자가점검 문제가 있다. 역학 요약, 치트시트.">
+<meta name="claude:search" content="일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트. 공식, 슬라이드 예제 풀이, 시험 포인트, 접히는 자가점검 문제와 시험형 연습문제 27문항가 있다. 역학 요약, 치트시트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,6 +47,7 @@ details[open] summary{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
 </head>
 <style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
 <body>
@@ -73,7 +74,7 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a>
+<a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -379,6 +380,43 @@ details[open] summary{margin-bottom:6px}
 <section id="quiz">
 <h2>자가점검 15문항<small>슬라이드 예제와 같은 유형입니다. 풀고 나서 펼쳐 확인하세요. g = 9.8 m/s².</small></h2>
 <div id="qs"></div>
+</section>
+<section id="practice">
+<h2>연습문제 27문항<small>물리 연습문제는 g = 9.8 m/s²로 계산합니다. 자가점검보다 한 단계 긴 시험형 문제(개념 객관식 + 여러 단계 계산)입니다. 정답·해설은 접혀 있습니다.</small></h2>
+<h3>1장 단위, 삼각함수, 벡터</h3>
+<div class="prob"><div class="pq"><b>1.</b> 단진자의 주기 \(T\)가 줄의 길이 \(l\)과 중력 가속도 \(g\)에만 의존한다고 하자. \(T\propto l^a g^b\)에서 차원 분석으로 \(a, b\)를 구하시오.</div><details><summary>정답·해설</summary><div>\([T]=T\), \([l]=L\), \([g]=L/T^2\). \(T^1=L^{a+b}T^{-2b}\) → \(a+b=0\), \(-2b=1\) → \(b=-\tfrac12,\ a=\tfrac12\). 즉 \(T\propto\sqrt{l/g}\) (실제 식은 \(T=2\pi\sqrt{l/g}\), 상수 \(2\pi\)는 차원 분석으로 못 구함).</div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> 다음 중 벡터량이 <b>아닌</b> 것은? ① 변위 ② 속도 ③ 힘 ④ 질량 ⑤ 전기장</div><details><summary>정답·해설</summary><div>④ 질량. 크기만 있는 스칼라입니다. 나머지는 크기와 방향이 있는 벡터.</div></details></div>
+<div class="prob"><div class="pq"><b>3.</b> \(\vec A\)는 크기 20.0 m, +x축에서 30.0° 방향이고 \(\vec B\)는 크기 40.0 m, 120° 방향이다. \(\vec R=\vec A+\vec B\)의 크기와 방향은?</div><details><summary>정답·해설</summary><div>\(A_x=17.3,\ A_y=10.0\), \(B_x=40\cos120°=-20.0,\ B_y=40\sin120°=34.6\).<br>\(R_x=-2.68,\ R_y=44.6\) → \(R=44.7\) m.<br>\(\tan^{-1}(44.6/-2.68)=-86.6°\)이 계산기에 나오지만 \(R_x<0,\ R_y>0\)이라 2사분면 → \(180°-86.6°=93.4°\).</div></details></div>
+<h3>2장 일차원 운동</h3>
+<div class="prob"><div class="pq"><b>4.</b> 동쪽으로 60.0 m를 10.0 s 동안 걸은 뒤 서쪽으로 20.0 m를 10.0 s 동안 걸었다. 평균 속력과 평균 속도는?</div><details><summary>정답·해설</summary><div>평균 속력 = 거리/시간 = \(80/20=4.00\) m/s.<br>평균 속도 = 변위/시간 = \((60-20)/20=2.00\) m/s, 동쪽.</div></details></div>
+<div class="prob"><div class="pq"><b>5.</b> 공을 연직 위로 던졌다. 최고점에서 공의 속도와 가속도로 옳은 것은? ① 둘 다 0 ② 속도 0, 가속도 0 아님 ③ 속도 0 아님, 가속도 0 ④ 둘 다 0 아님</div><details><summary>정답·해설</summary><div>② 최고점에서 \(v=0\)이지만 가속도는 계속 \(-g=-9.8\) m/s²입니다.</div></details></div>
+<div class="prob"><div class="pq"><b>6.</b> 정지해 있던 차가 2.00 m/s²로 일정하게 가속한다. 100 m를 지나는 순간의 속력과 걸린 시간은?</div><details><summary>정답·해설</summary><div>\(v^2=2a\Delta x=400\) → \(v=20.0\) m/s, \(t=v/a=10.0\) s.</div></details></div>
+<div class="prob"><div class="pq"><b>7.</b> 높이 45.0 m 건물 옥상에서 공을 10.0 m/s로 연직 위로 던졌다. 지면에 닿을 때까지 걸리는 시간과 그때 속도는? (위 +)</div><details><summary>정답·해설</summary><div>\(-45.0=10.0t-4.9t^2\) → \(4.9t^2-10.0t-45.0=0\) → \(t=\dfrac{10+\sqrt{100+882}}{9.8}=4.22\) s (음수 근은 버림).<br>\(v=10.0-9.8(4.22)=-31.3\) m/s (아래 방향). 검산: \(v^2=10^2+2(9.8)(45)=982\) → 31.3 m/s.</div></details></div>
+<h3>3장 이차원 운동</h3>
+<div class="prob"><div class="pq"><b>8.</b> 같은 높이에서 공 A는 수평으로 던지고, 공 B는 동시에 그냥 놓았다. 어느 공이 먼저 바닥에 닿는가? (공기 저항 무시)</div><details><summary>정답·해설</summary><div>동시에 닿습니다. 수평 운동과 연직 운동은 독립이라 두 공 모두 연직 방향으로 \(v_{y0}=0,\ a=-g\)인 같은 운동을 합니다.</div></details></div>
+<div class="prob"><div class="pq"><b>9.</b> 평지에서 25.0 m/s, 53.0°로 공을 찼다(sin53° = 0.8, cos53° = 0.6). 비행 시간, 수평 도달 거리, 최대 높이는?</div><details><summary>정답·해설</summary><div>\(v_x=15.0,\ v_{y0}=20.0\) m/s.<br>비행 시간 \(2v_{y0}/g=4.08\) s, 수평 거리 \(15.0\times4.08=61.2\) m (또는 \(R=v_0^2\sin106°/g\)).<br>최대 높이 \(v_{y0}^2/2g=400/19.6=20.4\) m.</div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> 30°로 쏜 포물체와 수평 도달 거리가 같아지는 다른 발사 각도는? (같은 속력, 평지)</div><details><summary>정답·해설</summary><div>60°. \(R=v_0^2\sin2\theta/g\)에서 \(\sin60°=\sin120°\), 즉 \(\theta\)와 \(90°-\theta\)는 같은 \(R\)입니다.</div></details></div>
+<div class="prob"><div class="pq"><b>11.</b> 강폭 80.0 m인 강에서 배가 물에 대해 4.00 m/s로 강을 똑바로 가로지르는 방향으로 향한다. 강물은 3.00 m/s로 흐른다. 지면에 대한 배의 속력, 건너는 시간, 하류로 떠내려간 거리는?</div><details><summary>정답·해설</summary><div>\(v=\sqrt{4^2+3^2}=5.00\) m/s. 가로지르는 성분이 4.00 m/s라 \(t=80/4=20.0\) s. 하류 거리 \(3.00\times20.0=60.0\) m.</div></details></div>
+<h3>4장 뉴턴의 운동법칙</h3>
+<div class="prob"><div class="pq"><b>12.</b> 책상 위에 책이 놓여 있다. '책의 무게'와 '책상이 책을 떠받치는 수직항력'은 작용·반작용 쌍인가?</div><details><summary>정답·해설</summary><div>아닙니다. 둘 다 <b>책 한 물체</b>에 작용하는 힘이라 평형을 이루는 것뿐입니다. 책의 무게(지구가 책을 당김)의 반작용은 <b>책이 지구를 당기는 힘</b>, 수직항력의 반작용은 <b>책이 책상을 누르는 힘</b>입니다.</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> 마찰 없는 30.0° 경사면 위 5.00 kg 물체를 경사면과 나란한 줄로 잡아 정지시켰다. 줄의 장력과 수직항력은?</div><details><summary>정답·해설</summary><div>\(T=mg\sin30°=5(9.8)(0.5)=24.5\) N, \(n=mg\cos30°=42.4\) N.</div></details></div>
+<div class="prob"><div class="pq"><b>14.</b> 수평 바닥의 20.0 kg 상자(\(\mu_s=0.500,\ \mu_k=0.400\)). (a) 상자를 움직이기 시작하는 최소 수평력은? (b) 움직인 뒤에도 그 힘으로 계속 밀면 가속도는?</div><details><summary>정답·해설</summary><div>\(n=mg=196\) N. (a) \(f_{s,max}=0.5(196)=98.0\) N. (b) \(f_k=0.4(196)=78.4\) N → \(a=(98.0-78.4)/20=0.980\) m/s².</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> 애트우드 기계에 \(m_1=2.00\) kg, \(m_2=3.00\) kg이 걸려 있다. 가속도와 줄의 장력은?</div><details><summary>정답·해설</summary><div>\(a=\dfrac{(3-2)(9.8)}{5}=1.96\) m/s² (\(m_2\)가 내려감).<br>\(T=\dfrac{2m_1m_2g}{m_1+m_2}=\dfrac{2(2)(3)(9.8)}{5}=23.5\) N. 검산: \(T-m_1g=m_1a\) → \(23.5-19.6=3.92=2(1.96)\) ✔</div></details></div>
+<h3>5장 에너지</h3>
+<div class="prob"><div class="pq"><b>16.</b> 등속 원운동하는 물체에 구심력이 하는 일은? 그 이유는?</div><details><summary>정답·해설</summary><div>0. 구심력은 항상 중심 방향, 변위(속도)는 접선 방향이라 \(\theta=90°\), \(W=Fd\cos90°=0\). 그래서 속력(운동에너지)이 변하지 않습니다.</div></details></div>
+<div class="prob"><div class="pq"><b>17.</b> 정지한 10.0 kg 상자를 수평 위 37.0° 방향으로 100 N 힘으로 5.00 m 끌었다(\(\mu_k=0.200\), sin37° = 0.6, cos37° = 0.8). 끈 힘의 일, 마찰력의 일, 나중 속력은?</div><details><summary>정답·해설</summary><div>\(n=mg-F\sin37°=98-60=38.0\) N, \(f_k=0.2(38)=7.60\) N.<br>\(W_F=100(0.8)(5)=400\) J, \(W_f=-7.60(5)=-38.0\) J, \(W_{net}=362\) J.<br>\(\tfrac12(10)v^2=362\) → \(v=8.51\) m/s. (수직항력이 줄어드는 것이 함정, 예 5.2 b 유형)</div></details></div>
+<div class="prob"><div class="pq"><b>18.</b> 높이 20.0 m 지점에서 정지 상태로 출발한 롤러코스터가 마찰 없이 내려온다. 높이 5.00 m 지점의 속력은? 질량은 필요한가?</div><details><summary>정답·해설</summary><div>\(mg(20)=mg(5)+\tfrac12mv^2\) → \(v=\sqrt{2(9.8)(15)}=17.1\) m/s. 양변의 \(m\)이 지워져 질량은 필요 없습니다.</div></details></div>
+<div class="prob"><div class="pq"><b>19.</b> 1.00 kg 물체가 3.00 m/s로 마찰 없는 면을 미끄러져 \(k=900\) N/m 용수철에 부딪쳤다. 최대 압축 길이는?</div><details><summary>정답·해설</summary><div>\(\tfrac12mv^2=\tfrac12kx^2\) → \(x=v\sqrt{m/k}=3\sqrt{1/900}=0.100\) m = 10.0 cm.</div></details></div>
+<h3>6장 운동량, 충격량, 충돌</h3>
+<div class="prob"><div class="pq"><b>20.</b> 0.500 kg 공에 작용한 힘–시간 그래프가 최대 2000 N, 지속 시간 0.0100 s인 삼각형이다. 공이 처음 정지해 있었다면 나중 속력은?</div><details><summary>정답·해설</summary><div>충격량 = 그래프 넓이 = \(\tfrac12(0.0100)(2000)=10.0\) N·s = \(\Delta p\) → \(v=10.0/0.500=20.0\) m/s.</div></details></div>
+<div class="prob"><div class="pq"><b>21.</b> 10.0 g 총알이 400 m/s로 마찰 없는 면 위에 정지한 2.00 kg 나무토막에 박혔다. (a) 직후 속도 (b) 잃은 운동에너지 (c) 나무토막이 줄에 매달린 탄동진자였다면 올라가는 높이는?</div><details><summary>정답·해설</summary><div>(a) \(0.01(400)=2.01V\) → \(V=1.99\) m/s. (b) 처음 \(\tfrac12(0.01)(400^2)=800\) J, 나중 \(\tfrac12(2.01)(1.99^2)=3.98\) J → 약 796 J 손실(99% 이상, 완전 비탄성). (c) \(h=V^2/2g=0.202\) m.</div></details></div>
+<div class="prob"><div class="pq"><b>22.</b> 질량이 같은 두 공이 일직선 위에서 탄성 충돌한다. A는 2.00 m/s, B는 정지. 충돌 후 각각의 속도는?</div><details><summary>정답·해설</summary><div>A 0, B 2.00 m/s (속도 교환). 운동량 \(2=v_A+v_B\), 탄성 조건 \(2-0=-(v_A-v_B)\) → \(v_B=2,\ v_A=0\).</div></details></div>
+<div class="prob"><div class="pq"><b>23.</b> 에어백이 운전자를 보호하는 원리를 충격량-운동량 정리로 설명하시오.</div><details><summary>정답·해설</summary><div>멈추는 데 필요한 \(\Delta p\)는 같지만 \(F_{av}\Delta t=\Delta p\)에서 충돌 시간 \(\Delta t\)를 늘려 평균 힘 \(F_{av}\)을 줄입니다.</div></details></div>
+<h3>7장 회전 운동과 중력</h3>
+<div class="prob"><div class="pq"><b>24.</b> 반지름 0.200 m 바퀴가 300 rpm으로 돈다. 각속도, 가장자리 점의 접선 속력과 구심 가속도는?</div><details><summary>정답·해설</summary><div>\(\omega=300\times2\pi/60=10\pi=31.4\) rad/s, \(v_t=r\omega=6.28\) m/s, \(a_c=r\omega^2=0.2(31.4)^2=197\) m/s².</div></details></div>
+<div class="prob"><div class="pq"><b>25.</b> 반지름 50.0 m인 평평한 커브에서 타이어와 도로의 \(\mu_s=0.800\)일 때 미끄러지지 않는 최대 속력은?</div><details><summary>정답·해설</summary><div>\(\mu_smg=mv^2/r\) → \(v=\sqrt{\mu_sgr}=\sqrt{0.8(9.8)(50)}=19.8\) m/s.</div></details></div>
+<div class="prob"><div class="pq"><b>26.</b> 0.500 kg 돌을 1.00 m 줄에 매달아 연직면에서 돌린다. (a) 최고점을 지나기 위한 최소 속력 (b) 최저점 속력이 6.00 m/s일 때 줄의 장력은?</div><details><summary>정답·해설</summary><div>(a) \(mg=mv^2/r\) → \(v=\sqrt{gr}=3.13\) m/s. (b) \(T-mg=mv^2/r\) → \(T=4.90+0.5(36)/1=22.9\) N.</div></details></div>
+<div class="prob"><div class="pq"><b>27.</b> 지표에서 지구 반지름 \(R_E\)만큼 올라간 높이에서 중력 가속도는? 무게 600 N인 사람의 그곳 무게는?</div><details><summary>정답·해설</summary><div>\(g'=\dfrac{GM_E}{(2R_E)^2}=\dfrac g4=2.45\) m/s², 무게 \(600/4=150\) N.</div></details></div>
 </section>
 </main>
 
